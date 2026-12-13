@@ -1312,7 +1312,7 @@ function ligneFilm(f) {
 
 function dessinerListeFilms() {
   const l = filmsChoisis();
-  $("#films-liste").innerHTML = l.slice(0, vueFilms.n).map(ligneFilm).join("") || `<p style="color:var(--gris)">${donneesFilms.films.length ? "Aucun film ne correspond." : "Pas encore de films ici. Pour ajouter les tiens (depuis Letterboxd ou à la main), suis « Ajouter tes films » dans le fichier README.md."}</p>`;
+  $("#films-liste").innerHTML = l.slice(0, vueFilms.n).map(ligneFilm).join("") || `<p style="color:var(--gris)">${donneesFilms.films.length ? "Aucun film ne correspond." : "Pas encore de films ici. Pour ajouter les tiens depuis Letterboxd, suis l’étape 5 du fichier README.md."}</p>`;
   $("#films-plus").hidden = l.length <= vueFilms.n;
 }
 

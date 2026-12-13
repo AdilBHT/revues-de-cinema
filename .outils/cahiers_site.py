@@ -37,7 +37,7 @@ MAX_DOCS = 80      # numéros envoyés par revue
 SANS_INDEX = """<!doctype html><html lang="fr"><meta charset="utf-8"><title>Revues de cinéma</title>
 <body style="font:17px/1.6 system-ui;max-width:640px;margin:12vh auto;padding:0 20px">
 <h1>Il manque les revues</h1><p>Le site cherche l’index des revues dans ce dossier :</p><p><code>%s</code></p>
-<p>Range tes PDF dans ce dossier, un sous-dossier par revue, puis lance <code>python .outils/cahiers_index.py</code>
+<p>Range tes PDF dans ce dossier, un sous-dossier par revue, puis double-clique sur <b>2 - Preparer les revues.bat</b>
 et recharge cette page. Tout est expliqué dans le fichier README.md.</p></body></html>"""
 
 

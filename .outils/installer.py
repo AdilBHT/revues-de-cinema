@@ -1,4 +1,4 @@
-"""Prépare le site sur un nouveau PC (lancé par Installer.bat).
+"""Prépare le site sur un nouveau PC (lancé par « 1 - Installer.bat »).
 
   python .outils/installer.py                      demande où sont les revues, puis crée le raccourci du bureau
   python .outils/installer.py "D:/Mes revues"      sans poser la question
@@ -60,7 +60,7 @@ def main():
         print({0: "Raccourci « Cahiers du cinéma » créé sur le bureau.",
                3: "Un raccourci « Cahiers du cinéma » est déjà sur le bureau : il n'a pas été changé."}
               .get(raccourci(), "Le raccourci n'a pas pu être créé. Pour lancer le site : pythonw .outils/cahiers_site.py"))
-    print("\nEnsuite : range tes PDF dans ces dossiers, puis lance  python .outils/cahiers_index.py")
+    print("\nEnsuite : range tes PDF dans ces dossiers, puis double-clique sur « 2 - Preparer les revues.bat ».")
 
 
 if __name__ == "__main__":
