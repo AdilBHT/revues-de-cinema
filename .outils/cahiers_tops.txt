@@ -1,0 +1,702 @@
+# Tops annuels des Cahiers du cinéma, recopiés des numéros eux-mêmes.
+# Une année :   = année | numéro | page du PDF | type | remarque
+#               type : redaction (liste collective) ou lecteurs (quand la rédaction n'a publié que des listes individuelles)
+# Un film :     rang | titre imprimé | réalisateur | autres titres séparés par ; | année du film si elle est loin de l'année du top
+# Les rangs, titres et ex æquo viennent des pages. Les réalisateurs absents de la page (surtout 1955-1968 et 2000)
+# et les « autres titres » (qui servent à retrouver les films dans le coffre) ont été ajoutés.
+# Une année sans liste : - année | numéro | page | remarque   (numéro et page vides si rien à ouvrir)
+
+- 1951 | | | Les Cahiers naissent en avril 1951 : pas encore de top annuel.
+- 1952 | | | Pas de top annuel trouvé.
+- 1953 | | | Pas de top annuel trouvé.
+- 1954 | 43 | 4 | Seulement des listes individuelles, pas de classement commun.
+
+= 1955 | 56 | 19 | redaction | Classement calculé par un lecteur, M. Brénier, à partir des 17 votes publiés au n°55.
+1 | Voyage en Italie | Roberto Rossellini | Journey to Italy ; Viaggio in Italia
+2 | Ordet | Carl Theodor Dreyer |
+3 | Le Grand Couteau | Robert Aldrich | The Big Knife
+4 | Lola Montès | Max Ophuls |
+5 | Fenêtre sur cour | Alfred Hitchcock | Rear Window
+6 | Les Mauvaises Rencontres | Alexandre Astruc |
+7 | La Strada | Federico Fellini |
+8 | La Comtesse aux pieds nus | Joseph L. Mankiewicz | The Barefoot Contessa
+9 | Johnny Guitare | Nicholas Ray | Johnny Guitar
+10 | En quatrième vitesse | Robert Aldrich | Kiss Me Deadly
+
+= 1956 | 68 | 22 | redaction |
+1 | Un condamné à mort s'est échappé | Robert Bresson | A Man Escaped
+2 | Elena et les hommes | Jean Renoir | Elena and Her Men
+3 | La Fureur de vivre | Nicholas Ray | Rebel Without a Cause
+4 | Dossier secret | Orson Welles | Mr. Arkadin ; Monsieur Arkadin
+5 | Senso | Luchino Visconti |
+6 | Sourires d'une nuit d'été | Ingmar Bergman | Smiles of a Summer Night
+7 | Il Bidone | Federico Fellini |
+8 | L'Amore | Roberto Rossellini | | 1948
+9 | Picnic | Joshua Logan |
+10 | La Peur | Roberto Rossellini | Fear
+
+= 1957 | 80 | 26 | redaction |
+1 | Un roi à New York | Charles Chaplin | A King in New York
+2 | La Blonde explosive | Frank Tashlin | Will Success Spoil Rock Hunter?
+3 | Les Nuits de Cabiria | Federico Fellini | Nights of Cabiria
+4 | Le Faux Coupable | Alfred Hitchcock | The Wrong Man
+5 | La Vie criminelle d'Archibald de la Cruz | Luis Buñuel | The Criminal Life of Archibaldo de la Cruz
+6 | La Nuit des forains | Ingmar Bergman | Sawdust and Tinsel | 1953
+7 | Derrière le miroir | Nicholas Ray | Bigger Than Life
+8 | La Blonde et moi | Frank Tashlin | The Girl Can't Help It
+9 | Invraisemblable vérité | Fritz Lang | Beyond a Reasonable Doubt
+10 | Douze hommes en colère | Sidney Lumet | 12 Angry Men
+
+= 1958 | 93 | 22 | redaction |
+1 | La Soif du mal | Orson Welles | Touch of Evil
+2 | Le Septième Sceau | Ingmar Bergman | The Seventh Seal
+3 | Nuits blanches | Luchino Visconti | White Nights ; Le Notti bianche
+4 | Le Cri | Michelangelo Antonioni | Il Grido
+5 | Bonjour tristesse | Otto Preminger |
+6 | Rêves de femmes | Ingmar Bergman | Dreams
+7 | Une vie | Alexandre Astruc | One Life
+8 | Mon oncle | Jacques Tati |
+9 | Un Américain bien tranquille | Joseph L. Mankiewicz | The Quiet American
+10 | Sommarlek | Ingmar Bergman | Jeux d'été ; Summer Interlude | 1951
+
+= 1959 | 105 | 25 | redaction |
+1 | Les Contes de la lune vague | Kenji Mizoguchi | Les Contes de la lune vague après la pluie ; Ugetsu | 1953
+2 | Hiroshima mon amour | Alain Resnais |
+3 | Ivan le Terrible | Sergueï Eisenstein | Ivan the Terrible, Part II | 1958
+4 | Pickpocket | Robert Bresson |
+5 | Les Quatre Cents Coups | François Truffaut | The 400 Blows
+6 | Rio Bravo | Howard Hawks |
+7 | Les Fraises sauvages | Ingmar Bergman | Wild Strawberries
+8 | Vertigo | Alfred Hitchcock | Sueurs froides
+9 | L'Impératrice Yang Kwei Fei | Kenji Mizoguchi | Princess Yang Kwei-fei | 1955
+10 | Le Tigre d'Eschnapur | Fritz Lang | Le Tigre du Bengale ; The Tiger of Eschnapur
+
+= 1960 | 117 | 24 | redaction |
+1 | L'Intendant Sansho | Kenji Mizoguchi | Sansho the Bailiff | 1954
+2 | L'Avventura | Michelangelo Antonioni |
+3 | À bout de souffle | Jean-Luc Godard | Breathless
+4 | Tirez sur le pianiste | François Truffaut | Shoot the Piano Player
+5 | Le Poème de la mer | Ioulia Solntseva | Poem of the Sea ; Poem of an Inland Sea
+6 | Les Bonnes Femmes | Claude Chabrol |
+6 | Nazarin | Luis Buñuel |
+8 | Moonfleet | Fritz Lang | Les Contrebandiers de Moonfleet | 1955
+9 | Psycho | Alfred Hitchcock | Psychose
+10 | Le Trou | Jacques Becker |
+
+= 1961 | 129 | 19 | redaction |
+1 | Lola | Jacques Demy |
+2 | Une femme est une femme | Jean-Luc Godard | A Woman Is a Woman
+3 | Paris nous appartient | Jacques Rivette | Paris Belongs to Us
+4 | Rocco et ses frères | Luchino Visconti | Rocco and His Brothers
+5 | Le Héros sacrilège | Kenji Mizoguchi | Tales of the Taira Clan | 1955
+6 | Au prix de sa vie | Marc Donskoï | Le Cheval qui pleure ; At Great Cost
+7 | La Nuit | Michelangelo Antonioni | La Notte
+8 | L'Année dernière à Marienbad | Alain Resnais | Last Year at Marienbad
+9 | Elmer Gantry | Richard Brooks | Elmer Gantry, le charlatan
+10 | Les Deux Cavaliers | John Ford | Two Rode Together
+
+= 1962 | 141 | 21 | redaction |
+1 | Vivre sa vie | Jean-Luc Godard |
+2 | Jules et Jim | François Truffaut | Jules and Jim
+3 | Hatari ! | Howard Hawks |
+4 | Viridiana | Luis Buñuel |
+5 | Le Signe du lion | Éric Rohmer | The Sign of Leo
+6 | Le Fleuve sauvage | Elia Kazan | Wild River
+7 | Le Procès | Orson Welles | The Trial
+8 | À travers le miroir | Ingmar Bergman | Through a Glass Darkly
+9 | Le Caporal épinglé | Jean Renoir | The Elusive Corporal
+10 | Vanina Vanini | Roberto Rossellini |
+
+= 1963 | 153 | 31 | redaction |
+1 | Le Mépris | Jean-Luc Godard | Contempt
+2 | Les Oiseaux | Alfred Hitchcock | The Birds
+3 | L'Ange exterminateur | Luis Buñuel | The Exterminating Angel
+4 | Adieu Philippine | Jacques Rozier |
+5 | Procès de Jeanne d'Arc | Robert Bresson | The Trial of Joan of Arc
+6 | Muriel | Alain Resnais | Muriel ou le Temps d'un retour ; Muriel, or the Time of Return
+7 | The Nutty Professor | Jerry Lewis | Docteur Jerry et Mister Love
+8 | Les Carabiniers | Jean-Luc Godard | The Carabineers
+9 | Salvatore Giuliano | Francesco Rosi |
+10 | Huit et demi | Federico Fellini | 8½
+
+= 1964 | 165 | 34 | redaction |
+1 | Bande à part | Jean-Luc Godard | Band of Outsiders
+2 | Gertrud | Carl Theodor Dreyer |
+3 | Marnie | Alfred Hitchcock | Pas de printemps pour Marnie
+4 | Une femme mariée | Jean-Luc Godard | A Married Woman
+5 | Man's Favorite Sport ? | Howard Hawks | Le Sport favori de l'homme
+6 | Le Désert rouge | Michelangelo Antonioni | Red Desert
+7 | America, America | Elia Kazan |
+8 | Le Silence | Ingmar Bergman | The Silence
+9 | Toutes ses femmes | Ingmar Bergman | All These Women
+10 | The Servant | Joseph Losey |
+
+= 1965 | 175 | 4 | redaction |
+1 | Pierrot le Fou | Jean-Luc Godard |
+2 | Vaghe stelle dell'Orsa | Luchino Visconti | Sandra
+3 | Les Communiants | Ingmar Bergman | Winter Light
+4 | Paris vu par… (Rouch) | Jean Rouch | Paris vu par ; Six in Paris
+5 | Alphaville | Jean-Luc Godard |
+6 | Lilith | Robert Rossen |
+7 | Shock Corridor | Samuel Fuller |
+8 | The Family Jewels | Jerry Lewis | Les Tontons farceurs
+9 | Il vangelo secondo Matteo | Pier Paolo Pasolini | L'Évangile selon saint Matthieu ; The Gospel According to St. Matthew
+10 | Le Bonheur | Agnès Varda |
+
+= 1966 | 187 | 8 | redaction |
+1 | Au hasard Balthazar | Robert Bresson |
+2 | Walkover | Jerzy Skolimowski |
+3 | Non réconciliés | Jean-Marie Straub | Not Reconciled
+4 | Masculin féminin | Jean-Luc Godard |
+5 | L'Homme au crâne rasé | André Delvaux | The Man Who Had His Hair Cut Short
+6 | Seven Women | John Ford | Frontière chinoise ; 7 Women
+7 | La Prise de pouvoir par Louis XIV | Roberto Rossellini | The Taking of Power by Louis XIV
+8 | Le Rideau déchiré | Alfred Hitchcock | Torn Curtain
+9 | Ligne rouge 7000 | Howard Hawks | Red Line 7000
+10 | Les Poings dans les poches | Marco Bellocchio | Fists in the Pocket
+
+= 1967 | 199 | 27 | redaction |
+1 | Persona | Ingmar Bergman |
+2 | Belle de jour | Luis Buñuel |
+3 | Week-end | Jean-Luc Godard | Weekend
+4 | La Chasse au lion à l'arc | Jean Rouch | The Lion Hunters
+5 | Playtime | Jacques Tati | PlayTime
+6 | The Big Mouth | Jerry Lewis | La Grande Gueule
+7 | Les Petites Marguerites | Věra Chytilová | Daisies
+7 | La Religieuse | Jacques Rivette | The Nun
+9 | Deux ou trois choses que je sais d'elle | Jean-Luc Godard | 2 or 3 Things I Know About Her
+10 | La Chinoise | Jean-Luc Godard |
+
+= 1968 | 211 | 6 | redaction |
+1 | Chronique d'Anna Magdalena Bach | Jean-Marie Straub et Danièle Huillet | Chronicle of Anna Magdalena Bach
+2 | Prima della rivoluzione | Bernardo Bertolucci | Before the Revolution | 1964
+3 | The Edge | Robert Kramer |
+4 | Histoires extraordinaires (Fellini) | Federico Fellini | Histoires extraordinaires ; Spirits of the Dead ; Toby Dammit
+5 | Il ne faut pas mourir pour ça | Jean Pierre Lefebvre | Don't Let It Kill You
+6 | Le Règne du jour | Pierre Perrault | The Times That Are
+7 | La Barrière | Jerzy Skolimowski | Barrier
+8 | Baisers volés | François Truffaut | Stolen Kisses
+9 | Ride in the Whirlwind | Monte Hellman | L'Ouragan de la vengeance
+10 | La mariée était en noir | François Truffaut | The Bride Wore Black
+10 | Les Contrebandières | Luc Moullet | The Smugglers
+
+- 1969-1980 | | | Aucun top annuel trouvé. Au n°332, la revue dit renouer avec « une vieille tradition » en publiant celui de 1981.
+
+= 1981 | 332 | 33 | redaction | « Le hit-parade des Cahiers », au nombre de citations.
+1 | Francisca | Manoel de Oliveira |
+1 | La Femme de l'aviateur | Éric Rohmer | The Aviator's Wife
+3 | La Tragédie d'un homme ridicule | Bernardo Bertolucci | Tragedy of a Ridiculous Man
+3 | Hôtel des Amériques | André Téchiné | Hotel America
+5 | Allemagne, mère blafarde | Helma Sanders-Brahms | Germany Pale Mother
+5 | La Femme d'à côté | François Truffaut | The Woman Next Door
+7 | Stalker | Andreï Tarkovski |
+8 | Le Salon de musique | Satyajit Ray | The Music Room | 1958
+8 | Raging Bull | Martin Scorsese |
+10 | Palermo | Werner Schroeter | Palermo or Wolfsburg
+10 | In girum imus nocte et consumimur igni | Guy Debord |
+10 | Gloria | John Cassavetes |
+10 | Les Ailes de la colombe | Benoît Jacquot | The Wings of the Dove
+
+= 1982 | 343 | 33 | redaction |
+1 | Une chambre en ville | Jacques Demy | A Room in Town
+2 | Moonlighting | Jerzy Skolimowski | Travail au noir
+2 | Passion | Jean-Luc Godard |
+4 | White Dog | Samuel Fuller | Dressé pour tuer
+5 | Identification d'une femme | Michelangelo Antonioni | Identification of a Woman
+5 | Le Pont du Nord | Jacques Rivette |
+5 | Sayat Nova | Sergueï Paradjanov | The Color of Pomegranates | 1969
+8 | Parsifal | Hans-Jürgen Syberberg |
+8 | Les Trois Couronnes du matelot | Raoul Ruiz | Three Crowns of the Sailor
+10 | Le Beau Mariage | Éric Rohmer | A Good Marriage
+
+= 1983 | 355 | 17 | redaction |
+1 | L'Argent | Robert Bresson |
+1 | À nos amours | Maurice Pialat |
+3 | Furyo | Nagisa Oshima | Merry Christmas Mr. Lawrence
+3 | Un jeu brutal | Jean-Claude Brisseau | A Brutal Game
+5 | Pauline à la plage | Éric Rohmer | Pauline at the Beach
+5 | The King of Comedy | Martin Scorsese | La Valse des pantins
+7 | Les Trois Couronnes du matelot | Raoul Ruiz | Three Crowns of the Sailor
+7 | Faux-fuyants | Alain Bergala et Jean-Pierre Limosin |
+7 | L'Enfant secret | Philippe Garrel | The Secret Child | 1979
+10 | Fanny et Alexandre | Ingmar Bergman | Fanny and Alexander
+10 | Smörgasbord | Jerry Lewis | Cracking Up ; T'es fou Jerry
+
+= 1984 | 367 | 20 | redaction |
+1 | Les Nuits de la pleine lune | Éric Rohmer | Full Moon in Paris
+2 | Amerika, rapports de classe | Jean-Marie Straub et Danièle Huillet | Class Relations
+3 | Liberté, la nuit | Philippe Garrel | Liberty at Night
+3 | Prénom Carmen | Jean-Luc Godard | First Name: Carmen
+3 | Biquefarre | Georges Rouquier |
+6 | Rusty James | Francis Ford Coppola | Rumble Fish
+7 | E la nave va | Federico Fellini | Et vogue le navire ; And the Ship Sails On
+7 | The Right Stuff | Philip Kaufman | L'Étoffe des héros
+7 | Paris, Texas | Wim Wenders |
+10 | Il était une fois en Amérique | Sergio Leone | Once Upon a Time in America
+
+= 1985 | 379 | 22 | redaction |
+1 | Je vous salue, Marie | Jean-Luc Godard | Hail Mary
+2 | Détective | Jean-Luc Godard |
+3 | L'Année du dragon | Michael Cimino | Year of the Dragon
+4 | Après la répétition | Ingmar Bergman | After the Rehearsal
+5 | Love Streams | John Cassavetes |
+6 | La Maison et le Monde | Satyajit Ray | The Home and the World
+7 | Les Amants terribles | Danièle Dubroux |
+8 | Les Enfants | Marguerite Duras | The Children
+9 | Ran | Akira Kurosawa |
+10 | Rendez-vous | André Téchiné |
+10 | Les Favoris de la lune | Otar Iosseliani | Favorites of the Moon
+
+= 1986 | 391 | 22 | lecteurs | La rédaction n'a publié que des listes individuelles (même page). Voici le palmarès des lecteurs.
+1 | Le Rayon vert | Éric Rohmer | The Green Ray
+2 | Mauvais sang | Leos Carax |
+3 | Double messieurs | Jean-François Stévenin |
+4 | Thérèse | Alain Cavalier |
+5 | Le Sacrifice | Andreï Tarkovski | The Sacrifice
+6 | Down by Law | Jim Jarmusch |
+7 | Mélo | Alain Resnais |
+8 | Maine Océan | Jacques Rozier |
+9 | After Hours | Martin Scorsese |
+10 | Le Lieu du crime | André Téchiné | Scene of the Crime
+
+= 1987 | 403 | 20 | lecteurs | La rédaction n'a publié que des listes individuelles (même page). Voici le palmarès des lecteurs.
+1 | Les Ailes du désir | Wim Wenders | Wings of Desire
+2 | Sous le soleil de Satan | Maurice Pialat | Under the Sun of Satan
+3 | Full Metal Jacket | Stanley Kubrick |
+4 | Les Yeux noirs | Nikita Mikhalkov | Dark Eyes
+5 | Le Dernier Empereur | Bernardo Bertolucci | The Last Emperor
+6 | Au revoir les enfants | Louis Malle |
+7 | Yeelen | Souleymane Cissé | La Lumière ; Brightness
+8 | La messe est finie | Nanni Moretti | La messa è finita ; The Mass Is Ended
+9 | Quatre aventures de Reinette et Mirabelle | Éric Rohmer | Four Adventures of Reinette and Mirabelle
+10 | L'Ami de mon amie | Éric Rohmer | Boyfriends and Girlfriends
+
+= 1988 | 415 | 29 | lecteurs | La rédaction n'a publié que des listes individuelles (même page). Voici le palmarès des lecteurs.
+1 | De bruit et de fureur | Jean-Claude Brisseau | Sound and Fury
+2 | Une affaire de femmes | Claude Chabrol | Story of Women
+3 | Tu ne tueras point | Krzysztof Kieślowski | A Short Film About Killing
+4 | Bird | Clint Eastwood |
+5 | Gens de Dublin | John Huston | The Dead
+6 | L'Insoutenable Légèreté de l'être | Philip Kaufman | The Unbearable Lightness of Being
+7 | Drôle d'endroit pour une rencontre | François Dupeyron | A Strange Place to Meet
+8 | Les Innocents | André Téchiné | The Innocents
+9 | Trois places pour le 26 | Jacques Demy | Three Seats for the 26th
+10 | Paysage dans le brouillard | Theo Angelopoulos | Landscape in the Mist
+
+= 1989 | 427 | 24 | redaction | « Liste-type des rédacteurs », au nombre de citations.
+1 | Do the Right Thing | Spike Lee |
+1 | Palombella Rossa | Nanni Moretti | Red Wood Pigeon
+3 | La Bande des quatre | Jacques Rivette | Gang of Four
+3 | Faux-semblants | David Cronenberg | Dead Ringers
+5 | Les Cannibales | Manoel de Oliveira | The Cannibals
+5 | Yaaba | Idrissa Ouedraogo |
+7 | Désir meurtrier | Shohei Imamura | Intentions of Murder | 1964
+7 | Peaux de vaches | Patricia Mazuy | Thick Skinned
+7 | La Petite Véra | Vassili Pitchoul | Little Vera
+10 | I Want to Go Home | Alain Resnais |
+10 | Le Temps des gitans | Emir Kusturica | Time of the Gypsies
+10 | Voyageur malgré lui | Lawrence Kasdan | The Accidental Tourist
+
+- 1990 | | | Pas de top dans les numéros ordinaires. Sans doute dans un hors-série annuel, absent de tes archives.
+- 1991 | 451 | 6 | Top publié dans un hors-série annuel, absent de tes archives (la page ouverte est l'annonce de ce hors-série).
+- 1992 | 463 | 9 | Top publié dans un hors-série annuel, absent de tes archives (la page ouverte est l'annonce de ce hors-série).
+
+= 1993 | 475 | 4 | redaction |
+1 | Un monde parfait | Clint Eastwood | A Perfect World
+2 | Le Val Abraham | Manoel de Oliveira | Abraham's Valley
+3 | L'Arbre, le Maire et la Médiathèque | Éric Rohmer | The Tree, the Mayor and the Mediatheque
+4 | Smoking / No Smoking | Alain Resnais | Smoking/No Smoking
+5 | Le Pays des sourds | Nicolas Philibert | In the Land of the Deaf
+6 | Des jours et des nuits dans la forêt | Satyajit Ray | Days and Nights in the Forest | 1970
+7 | Mad Dog and Glory | John McNaughton |
+8 | Innocent Blood | John Landis |
+9 | Bad Lieutenant | Abel Ferrara |
+10 | Hélas pour moi | Jean-Luc Godard | Oh, Woe Is Me
+
+= 1994 | 487 | 4 | redaction |
+1 | Journal intime | Nanni Moretti | Caro diario ; Dear Diary
+2 | J'ai pas sommeil | Claire Denis | I Can't Sleep
+3 | L'Impasse | Brian De Palma | Carlito's Way
+4 | Les Roseaux sauvages | André Téchiné | Wild Reeds
+5 | L'Étrange Noël de monsieur Jack | Henry Selick et Tim Burton | The Nightmare Before Christmas
+6 | Travolta et moi | Patricia Mazuy | Travolta and Me
+7 | L'Enfer | Claude Chabrol | Hell ; Torment
+8 | Jeanne la Pucelle | Jacques Rivette | Joan the Maid
+9 | U.S. Go Home | Claire Denis |
+10 | Petits arrangements avec les morts | Pascale Ferran | Coming to Terms with the Dead
+10 | M. Butterfly | David Cronenberg |
+
+= 1995 | 499 | 3 | redaction |
+1 | La Cérémonie | Claude Chabrol |
+2 | Le Garçu | Maurice Pialat |
+3 | Waati | Souleymane Cissé |
+4 | Sur la route de Madison | Clint Eastwood | The Bridges of Madison County
+5 | Oublie-moi | Noémie Lvovsky | Forget Me
+6 | La Fleur de mon secret | Pedro Almodóvar | The Flower of My Secret
+7 | Sonatine | Takeshi Kitano | Sonatine, mélodie mortelle
+8 | Ed Wood | Tim Burton |
+9 | Au travers des oliviers | Abbas Kiarostami | Through the Olive Trees
+10 | L'Antre de la folie | John Carpenter | In the Mouth of Madness
+
+= 1996 | 509 | 4 | redaction |
+1 | Crash | David Cronenberg |
+2 | For Ever Mozart | Jean-Luc Godard |
+3 | Casino | Martin Scorsese |
+4 | Comment je me suis disputé… (ma vie sexuelle) | Arnaud Desplechin | Comment je me suis disputé ; My Sex Life... or How I Got Into an Argument
+5 | La Comédie de Dieu | João César Monteiro | God's Comedy
+6 | Dead Man | Jim Jarmusch |
+7 | Les Voleurs | André Téchiné | Thieves
+8 | Mission : Impossible | Brian De Palma | Mission: Impossible
+9 | Encore | Pascal Bonitzer |
+9 | Parfait amour ! | Catherine Breillat | Perfect Love
+10 | N'oublie pas que tu vas mourir | Xavier Beauvois | Don't Forget You're Going to Die
+
+= 1997 | 520 | 4 | redaction |
+1 | Hana-bi | Takeshi Kitano | Fireworks
+2 | Goodbye South, Goodbye | Hou Hsiao-hsien |
+3 | Lost Highway | David Lynch |
+4 | L'Anguille | Shohei Imamura | The Eel
+4 | La Rivière | Tsai Ming-liang | The River
+6 | Le Goût de la cerise | Abbas Kiarostami | Taste of Cherry
+6 | On connaît la chanson | Alain Resnais | Same Old Song
+6 | Le Septième Ciel | Benoît Jacquot | Seventh Heaven
+9 | Volte/face | John Woo | Face/Off
+9 | Scream | Wes Craven |
+9 | Happy Together | Wong Kar-wai |
+
+= 1998 | 531 | 4 | redaction |
+1 | Les Fleurs de Shanghai | Hou Hsiao-hsien | Flowers of Shanghai
+2 | Kanzo Sensei | Shohei Imamura | Dr. Akagi
+3 | Minuit dans le jardin du bien et du mal | Clint Eastwood | Midnight in the Garden of Good and Evil
+3 | Conte d'automne | Éric Rohmer | Autumn Tale
+5 | Inquiétude | Manoel de Oliveira | Anxiety
+5 | Sue perdue dans Manhattan | Amos Kollek | Sue ; Sue Lost in Manhattan
+7 | L'Ennui | Cédric Kahn |
+7 | Velvet Goldmine | Todd Haynes |
+9 | Snake Eyes | Brian De Palma |
+10 | Ossos | Pedro Costa |
+10 | Titanic | James Cameron |
+10 | Jackie Brown | Quentin Tarantino |
+10 | L'Arrière-pays | Jacques Nolot | Hinterland
+
+= 1999 | 543 | 4 | redaction |
+1 | Eyes Wide Shut | Stanley Kubrick |
+2 | Le vent nous emportera | Abbas Kiarostami | The Wind Will Carry Us
+3 | Sicilia! | Jean-Marie Straub et Danièle Huillet | Sicily!
+4 | eXistenZ | David Cronenberg |
+5 | Le Vent de la nuit | Philippe Garrel | Night Wind
+6 | Jugé coupable | Clint Eastwood | True Crime
+7 | La Lettre | Manoel de Oliveira | The Letter
+8 | Une histoire vraie | David Lynch | The Straight Story
+9 | Ghost Dog | Jim Jarmusch | Ghost Dog, la voie du samouraï ; Ghost Dog: The Way of the Samurai
+10 | Les Noces de Dieu | João César Monteiro | The Spousals of God
+
+= 2000 | 553 | 19 | redaction |
+1 | Esther Kahn | Arnaud Desplechin |
+2 | La Captive | Chantal Akerman |
+3 | Man on the Moon | Miloš Forman |
+4 | Mission to Mars | Brian De Palma |
+5 | In the Mood for Love | Wong Kar-wai |
+6 | M/other | Nobuhiro Suwa |
+7 | Virgin Suicides | Sofia Coppola | The Virgin Suicides
+7 | Yi Yi | Edward Yang |
+9 | Space Cowboys | Clint Eastwood |
+10 | Les Savates du bon Dieu | Jean-Claude Brisseau | Workers for the Good Lord
+
+= 2001 | 564 | 24 | redaction |
+1 | Mulholland Drive | David Lynch |
+2 | L'Anglaise et le Duc | Éric Rohmer | The Lady and the Duke
+3 | Millennium Mambo | Hou Hsiao-hsien |
+4 | Time and Tide | Tsui Hark |
+5 | Je rentre à la maison | Manoel de Oliveira | I'm Going Home
+6 | Platform | Jia Zhang-ke |
+6 | Sauvage innocence | Philippe Garrel | Wild Innocence
+8 | Sobibor, 14 octobre 1943, 16 heures | Claude Lanzmann | Sobibor ; Sobibor, October 14, 1943, 4 p.m.
+9 | La Chambre du fils | Nanni Moretti | The Son's Room
+10 | Christmas | Abel Ferrara | 'R Xmas
+10 | Loft Story (M6) | émission de télévision | Loft Story
+
+= 2002 | 575 | 26 | redaction |
+1 | Choses secrètes | Jean-Claude Brisseau | Secret Things
+1 | Ten | Abbas Kiarostami |
+3 | Blissfully Yours | Apichatpong Weerasethakul |
+4 | De l'autre côté | Chantal Akerman | From the Other Side
+5 | Le Principe de l'incertitude | Manoel de Oliveira | The Uncertainty Principle
+6 | Le Sourire de ma mère | Marco Bellocchio | My Mother's Smile
+7 | Parle avec elle | Pedro Almodóvar | Talk to Her
+8 | Le Voyage de Chihiro | Hayao Miyazaki | Spirited Away
+8 | Spider | David Cronenberg |
+10 | 24 Heures chrono | série de R. Cochran et J. Surnow | 24
+10 | Gerry | Gus Van Sant |
+
+- 2003 | | | Aucun top trouvé dans les numéros de l'hiver 2003-2004 (n°584 à 590).
+
+= 2004 | 598 | 6 | redaction |
+1 | Tropical Malady | Apichatpong Weerasethakul |
+2 | À l'ouest des rails | Wang Bing | Tie Xi Qu: West of the Tracks
+2 | S-21, la machine de mort khmère rouge | Rithy Panh | S21: The Khmer Rouge Killing Machine
+2 | Le Village | M. Night Shyamalan | The Village
+5 | Shara | Naomi Kawase |
+6 | Rois et reine | Arnaud Desplechin | Kings and Queen
+6 | The Brown Bunny | Vincent Gallo |
+6 | Gerry | Gus Van Sant |
+9 | Café Lumière | Hou Hsiao-hsien |
+9 | Kill Bill, volume 2 | Quentin Tarantino | Kill Bill: Vol. 2
+9 | Saraband | Ingmar Bergman |
+
+= 2005 | 608 | 5 | redaction |
+1 | Last Days | Gus Van Sant |
+2 | Les Amants réguliers | Philippe Garrel | Regular Lovers
+2 | A History of Violence | David Cronenberg |
+4 | Le Petit Lieutenant | Xavier Beauvois | The Young Lieutenant
+4 | The World | Jia Zhang-ke |
+4 | Three Times | Hou Hsiao-hsien |
+4 | 1/3 des yeux | Olivier Zabat |
+8 | Be With Me | Eric Khoo |
+8 | Conte de cinéma | Hong Sang-soo | Tale of Cinema
+8 | Grizzly Man | Werner Herzog |
+8 | Sin City | Robert Rodriguez et Frank Miller |
+
+= 2006 | 619 | 5 | redaction |
+1 | Cœurs | Alain Resnais | Private Fears in Public Places
+1 | Le Soleil | Alexandre Sokourov | The Sun
+3 | The Host | Bong Joon-ho |
+4 | Lady Chatterley | Pascale Ferran |
+5 | Un couple parfait | Nobuhiro Suwa | A Perfect Couple
+6 | Ces rencontres avec eux | Jean-Marie Straub et Danièle Huillet | These Encounters of Theirs
+6 | La Jeune Fille de l'eau | M. Night Shyamalan | Lady in the Water
+6 | Truman Capote | Bennett Miller | Capote
+9 | Les Infiltrés | Martin Scorsese | The Departed
+10 | Mémoires de nos pères | Clint Eastwood | Flags of Our Fathers
+10 | Le Nouveau Monde | Terrence Malick | The New World
+
+= 2007 | 630 | 5 | redaction |
+1 | Paranoid Park | Gus Van Sant |
+2 | Boulevard de la mort | Quentin Tarantino | Death Proof
+2 | INLAND EMPIRE | David Lynch |
+2 | Still Life | Jia Zhang-ke |
+5 | La France | Serge Bozon |
+5 | Zodiac | David Fincher |
+7 | Les Amours d'Astrée et de Céladon | Éric Rohmer | Romance of Astree and Celadon
+7 | Honor de cavalleria | Albert Serra | Honour of the Knights
+7 | Avant que j'oublie | Jacques Nolot | Before I Forget
+10 | I Don't Want to Sleep Alone | Tsai Ming-liang |
+10 | Ne touchez pas la hache | Jacques Rivette | The Duchess of Langeais
+10 | Syndromes and a Century | Apichatpong Weerasethakul |
+
+= 2008 | 641 | 4 | redaction |
+1 | Redacted | Brian De Palma |
+2 | En avant, jeunesse | Pedro Costa | Colossal Youth
+3 | Cloverfield | Matt Reeves |
+4 | No Country for Old Men | Joel et Ethan Coen |
+5 | Two Lovers | James Gray |
+6 | Valse avec Bachir | Ari Folman | Waltz with Bashir
+7 | Dernier maquis | Rabah Ameur-Zaïmeche | Adhen
+8 | Hunger | Steve McQueen |
+9 | A Short Film About the Indio Nacional | Raya Martin |
+10 | De la guerre | Bertrand Bonello | On War
+
+= 2009 | 651 | 5 | redaction |
+1 | Les Herbes folles | Alain Resnais | Wild Grass
+2 | Vincere | Marco Bellocchio |
+3 | Inglourious Basterds | Quentin Tarantino |
+4 | Gran Torino | Clint Eastwood |
+5 | Singularités d'une jeune fille blonde | Manoel de Oliveira | Eccentricities of a Blonde-haired Girl
+6 | Tetro | Francis Ford Coppola |
+7 | Démineurs | Kathryn Bigelow | The Hurt Locker
+8 | Le Roi de l'évasion | Alain Guiraudie | The King of Escape
+9 | Tokyo Sonata | Kiyoshi Kurosawa |
+10 | Hadewijch | Bruno Dumont |
+
+= 2010 | 662 | 4 | redaction |
+1 | Oncle Boonmee | Apichatpong Weerasethakul | Oncle Boonmee, celui qui se souvient de ses vies antérieures ; Uncle Boonmee Who Can Recall His Past Lives
+2 | Bad Lieutenant : Escale à la Nouvelle-Orléans | Werner Herzog | Bad Lieutenant: Port of Call – New Orleans
+3 | Film socialisme | Jean-Luc Godard |
+4 | Toy Story 3 | Lee Unkrich |
+5 | Fantastic Mr. Fox | Wes Anderson |
+6 | A Serious Man | Joel et Ethan Coen |
+7 | Mourir comme un homme | João Pedro Rodrigues | To Die Like a Man
+8 | The Social Network | David Fincher |
+9 | Chouga | Darejan Omirbaev | Chouga
+10 | Mother | Bong Joon-ho |
+
+= 2011 | 673 | 4 | redaction | Au nombre de voix.
+1 | Habemus Papam | Nanni Moretti | We Have a Pope
+2 | L'Étrange Affaire Angélica | Manoel de Oliveira | The Strange Case of Angelica
+2 | The Tree of Life | Terrence Malick |
+4 | Hors Satan | Bruno Dumont | Outside Satan
+4 | Essential Killing | Jerzy Skolimowski |
+6 | Melancholia | Lars von Trier |
+6 | Un été brûlant | Philippe Garrel | A Burning Hot Summer
+8 | Super 8 | J. J. Abrams |
+8 | L'Apollonide, souvenirs de la maison close | Bertrand Bonello | L'Apollonide ; House of Tolerance
+8 | La Dernière Piste | Kelly Reichardt | Meek's Cutoff
+
+= 2012 | 684 | 4 | redaction |
+1 | Holy Motors | Leos Carax |
+2 | Cosmopolis | David Cronenberg |
+3 | Twixt | Francis Ford Coppola |
+4 | 4h44 Dernier jour sur Terre | Abel Ferrara | 4:44 Last Day on Earth
+4 | In Another Country | Hong Sang-soo |
+4 | Take Shelter | Jeff Nichols |
+7 | Go Go Tales | Abel Ferrara | | 2007
+8 | Tabou | Miguel Gomes | Tabu
+8 | Faust | Alexandre Sokourov |
+10 | Keep the Lights On | Ira Sachs |
+
+= 2013 | 695 | 4 | redaction |
+1 | L'Inconnu du lac | Alain Guiraudie | Stranger by the Lake
+2 | Spring Breakers | Harmony Korine |
+3 | La Vie d'Adèle | Abdellatif Kechiche | Blue Is the Warmest Color
+4 | Gravity | Alfonso Cuarón |
+5 | A Touch of Sin | Jia Zhang-ke |
+6 | Lincoln | Steven Spielberg |
+7 | La Jalousie | Philippe Garrel | Jealousy
+8 | Haewon et les Hommes | Hong Sang-soo | Nobody's Daughter Haewon
+9 | Les Rencontres d'après minuit | Yann Gonzalez | You and the Night
+10 | La Bataille de Solférino | Justine Triet | Age of Panic
+
+= 2014 | 706 | 5 | redaction |
+1 | P'tit Quinquin | Bruno Dumont | Li'l Quinquin
+2 | Adieu au langage | Jean-Luc Godard | Goodbye to Language
+3 | Under the Skin | Jonathan Glazer |
+4 | Maps to the Stars | David Cronenberg |
+5 | Le vent se lève | Hayao Miyazaki | The Wind Rises
+6 | Nymphomaniac | Lars von Trier | Nymphomaniac: Volume I
+7 | Mommy | Xavier Dolan |
+8 | Love Is Strange | Ira Sachs |
+9 | Le Paradis | Alain Cavalier | Paradise
+10 | Sunhi | Hong Sang-soo | Our Sunhi
+
+= 2015 | 717 | 5 | redaction |
+1 | Mia madre | Nanni Moretti |
+2 | Cemetery of Splendour | Apichatpong Weerasethakul | Cemetery of Splendor
+3 | L'Ombre des femmes | Philippe Garrel | In the Shadow of Women
+4 | The Smell of Us | Larry Clark |
+5 | Mad Max: Fury Road | George Miller |
+6 | Jauja | Lisandro Alonso |
+7 | Inherent Vice | Paul Thomas Anderson |
+8 | Les Mille et Une Nuits | Miguel Gomes | Arabian Nights: Volume 1 – The Restless One
+9 | Summer | Alanté Kavaïté | The Summer of Sangaile
+10 | Vers l'autre rive | Kiyoshi Kurosawa | Journey to the Shore
+
+= 2016 | 728 | 4 | redaction |
+1 | Toni Erdmann | Maren Ade |
+2 | Elle | Paul Verhoeven |
+3 | The Neon Demon | Nicolas Winding Refn |
+4 | Aquarius | Kleber Mendonça Filho |
+5 | Ma Loute | Bruno Dumont | Slack Bay
+6 | Julieta | Pedro Almodóvar |
+7 | Rester vertical | Alain Guiraudie | Staying Vertical
+8 | La Loi de la jungle | Antonin Peretjatko | Struggle for Life
+9 | Carol | Todd Haynes |
+10 | Le bois dont les rêves sont faits | Claire Simon | The Woods Dreams Are Made Of
+
+= 2017 | 739 | 4 | redaction |
+1 | Twin Peaks (The Return) | David Lynch | Twin Peaks: The Return
+2 | Jeannette, l'enfance de Jeanne d'Arc | Bruno Dumont | Jeannette ; Jeannette: The Childhood of Joan of Arc
+3 | Certaines femmes | Kelly Reichardt | Certain Women
+4 | Get Out | Jordan Peele |
+5 | Le Jour d'après | Hong Sang-soo | The Day After
+6 | L'Amant d'un jour | Philippe Garrel | Lover for a Day
+7 | Good Time | Ben et Joshua Safdie |
+8 | Split | M. Night Shyamalan |
+9 | Jackie | Pablo Larraín |
+10 | Un jour dans la vie de Billy Lynn | Ang Lee | Billy Lynn's Long Halftime Walk
+
+= 2018 | 750 | 4 | redaction |
+1 | Les Garçons sauvages | Bertrand Mandico | The Wild Boys
+2 | Coincoin et les z'inhumains | Bruno Dumont | Coincoin and the Extra-Humans
+3 | Phantom Thread | Paul Thomas Anderson |
+4 | Burning | Lee Chang-dong |
+5 | Paul Sanchez est revenu ! | Patricia Mazuy | Paul Sanchez Is Back!
+6 | Pentagon Papers | Steven Spielberg | The Post
+7 | Seule sur la plage la nuit | Hong Sang-soo | On the Beach at Night Alone
+8 | The House That Jack Built | Lars von Trier |
+9 | Leto | Kirill Serebrennikov |
+10 | L'Île au trésor | Guillaume Brac | Treasure Island
+
+= 2019 | 762 | 9 | redaction |
+1 | Le Livre d'image | Jean-Luc Godard | The Image Book
+2 | Parasite | Bong Joon-ho |
+3 | Synonymes | Nadav Lapid | Synonyms
+4 | Bacurau | Kleber Mendonça Filho et Juliano Dornelles |
+5 | Jeanne | Bruno Dumont | Joan of Arc
+6 | Douleur et Gloire | Pedro Almodóvar | Pain and Glory
+7 | Les Misérables | Ladj Ly |
+8 | La Mule | Clint Eastwood | The Mule
+9 | Joker | Todd Phillips |
+10 | The Irishman | Martin Scorsese |
+
+= 2020 | 771 | 4 | redaction |
+1 | City Hall | Frederick Wiseman |
+2 | La Femme qui s'est enfuie | Hong Sang-soo | The Woman Who Ran
+3 | Uncut Gems | Ben et Joshua Safdie |
+4 | Malmkrog | Cristi Puiu |
+5 | Les choses qu'on dit, les choses qu'on fait | Emmanuel Mouret | Love Affair(s)
+6 | Hotel by the River | Hong Sang-soo |
+7 | Séjour dans les monts Fuchun | Gu Xiaogang | Dwelling in the Fuchun Mountains
+8 | Le Sel des larmes | Philippe Garrel | The Salt of Tears
+9 | Énorme | Sophie Letourneur | Enormous
+10 | Eva en août | Jonás Trueba | The August Virgin
+
+= 2021 | 782 | 4 | redaction |
+1 | First Cow | Kelly Reichardt |
+2 | Annette | Leos Carax |
+3 | Memoria | Apichatpong Weerasethakul |
+4 | Drive My Car | Ryusuke Hamaguchi |
+5 | France | Bruno Dumont |
+6 | The French Dispatch | Wes Anderson |
+7 | À l'abordage | Guillaume Brac | All Hands on Deck!
+8 | La Jeune Fille et l'Araignée | Ramon et Silvan Zürcher | The Girl and the Spider
+9 | The Card Counter | Paul Schrader |
+10 | Benedetta | Paul Verhoeven |
+
+= 2022 | 793 | 5 | redaction |
+1 | Pacifiction – Tourment sur les îles | Albert Serra | Pacifiction
+2 | Licorice Pizza | Paul Thomas Anderson |
+3 | Nope | Jordan Peele |
+4 | EO | Jerzy Skolimowski |
+5 | Contes du hasard et autres fantaisies | Ryusuke Hamaguchi | Wheel of Fortune and Fantasy
+6 | Bowling Saturne | Patricia Mazuy | Saturn Bowling
+7 | Apollo 10 ½ | Richard Linklater | Apollo 10½: A Space Age Childhood
+8 | Introduction | Hong Sang-soo |
+9 | Viens je t'emmène | Alain Guiraudie | Nobody's Hero
+10 | Qui à part nous | Jonás Trueba | Who's Stopping Us
+
+= 2023 | 804 | 9 | redaction |
+1 | Trenque Lauquen | Laura Citarella |
+2 | Fermer les yeux | Víctor Erice | Close Your Eyes
+3 | Anatomie d'une chute | Justine Triet | Anatomy of a Fall
+4 | The Fabelmans | Steven Spielberg |
+5 | Les Feuilles mortes | Aki Kaurismäki | Fallen Leaves
+6 | Désordres | Cyril Schäublin | Unrest
+7 | N'attendez pas trop de la fin du monde | Radu Jude | Do Not Expect Too Much from the End of the World
+8 | Le Gang des Bois du Temple | Rabah Ameur-Zaïmeche | The Temple Woods Gang
+9 | L'Été dernier | Catherine Breillat | Last Summer
+10 | Un prince | Pierre Creton | A Prince
+10 | Showing Up | Kelly Reichardt |
+
+= 2024 | 815 | 9 | redaction |
+1 | Miséricorde | Alain Guiraudie | Misericordia
+2 | May December | Todd Haynes |
+3 | In Water | Hong Sang-soo |
+4 | La Zone d'intérêt | Jonathan Glazer | The Zone of Interest
+5 | All We Imagine as Light | Payal Kapadia |
+6 | Los delincuentes | Rodrigo Moreno | The Delinquents
+7 | Le mal n'existe pas | Ryusuke Hamaguchi | Evil Does Not Exist
+8 | Ma vie ma gueule | Sophie Fillières | This Life of Mine
+9 | Trap | M. Night Shyamalan |
+10 | Septembre sans attendre | Jonás Trueba | The Other Way Around
+
+= 2025 | 826 | 15 | redaction |
+1 | Tardes de soledad | Albert Serra | Afternoons of Solitude
+2 | Une bataille après l'autre | Paul Thomas Anderson | One Battle After Another
+3 | Oui | Nadav Lapid | Yes
+4 | L'Agent secret | Kleber Mendonça Filho | The Secret Agent
+5 | Le Rire et le Couteau | Pedro Pinho | I Only Rest in the Storm
+6 | L'Aventura | Sophie Letourneur |
+7 | Sept promenades avec Mark Brown | Pierre Creton et Vincent Barré | Seven Walks with Mark Brown
+8 | Nouvelle Vague | Richard Linklater |
+9 | Laurent dans le vent | Anton Balekdjian, Léo Couture et Mattéo Eustachon | Laurent in the Wind
+10 | Miroirs No. 3 | Christian Petzold |

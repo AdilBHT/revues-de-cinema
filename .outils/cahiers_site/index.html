@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revues de cinéma</title>
+<style>
+  :root {
+    --papier: #f6f3ec;
+    --carte: #fffdf8;
+    --encre: #161512;
+    --gris: #6d6a63;
+    --gris-clair: #a19c92;
+    --trait: #e3ddd0;
+    --jaune: #f2c200;
+    --jaune-doux: #fff0a8;
+    --bleu-doux: #d4ecff;
+    /* types de page (palette validée, ordre fixe) */
+    --t-critique: #257de0;
+    --t-entretien: #f47230;
+    --t-liste: #00b894;
+    --t-mention: #f2a600;
+    /* revues */
+    --rv-cahiers: #f2c200; --rv-positif: #a3232f; --rv-presence: #5d478c; --rv-gazette: #57534a; --rv-sas: #0d5a68; --rv-scope: #2f6a3d;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; background: var(--papier); color: var(--encre);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  header {
+    position: sticky; top: 0; z-index: 5;
+    background: var(--encre); color: var(--papier);
+    padding: 18px 24px 16px;
+  }
+  .barre { max-width: 1040px; margin: 0 auto; }
+  h1 {
+    margin: 0 0 12px; font: 600 15px/1 system-ui, sans-serif;
+    letter-spacing: .12em; text-transform: uppercase;
+  }
+  h1 span { color: var(--jaune); }
+  form { display: flex; gap: 8px; flex-wrap: wrap; }
+  input {
+    font: inherit; padding: 10px 14px; border: 0; border-radius: 6px;
+    background: #fff; color: var(--encre); min-width: 0;
+  }
+  #film { flex: 3 1 260px; font-size: 18px; }
+  #real { flex: 2 1 180px; }
+  select {
+    font: inherit; padding: 10px 12px; border: 0; border-radius: 6px;
+    background: #2c2a26; color: var(--papier); cursor: pointer;
+  }
+  button {
+    font: inherit; cursor: pointer; border: 0; border-radius: 6px;
+    padding: 10px 18px; background: var(--jaune); color: var(--encre); font-weight: 600;
+  }
+  button.discret {
+    background: transparent; color: var(--gris); font-weight: 400;
+    padding: 4px 8px; text-decoration: underline;
+  }
+  main { max-width: 1040px; margin: 0 auto; padding: 20px 24px 60px; }
+  #resume { color: var(--gris); margin: 4px 0 12px; }
+  #resume strong { color: var(--encre); }
+
+  /* Filtres par type (servent aussi de légende à la frise) */
+  #filtres, .filtres { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; }
+  .filtre {
+    display: inline-flex; align-items: center; gap: 6px;
+    font: 14px/1 system-ui, sans-serif; padding: 7px 12px; border-radius: 999px;
+    border: 1px solid var(--trait); background: var(--carte); color: var(--encre); cursor: pointer;
+  }
+  .filtre:hover { border-color: var(--gris-clair); }
+  .filtre.actif { border-color: var(--encre); box-shadow: inset 0 0 0 1px var(--encre); font-weight: 600; }
+  .filtre .nb { color: var(--gris); font-weight: 400; }
+  .filtre[disabled] { opacity: .45; cursor: default; }
+  .pastille { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+
+  /* Frise */
+  #frise-bloc {
+    background: var(--carte); border: 1px solid var(--trait); border-radius: 10px;
+    padding: 12px 14px 6px; margin-bottom: 18px; position: relative;
+  }
+  .frise-tete {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+    font-size: 13px; color: var(--gris); margin-bottom: 4px;
+  }
+  .frise-tete strong { color: var(--encre); font-weight: 600; }
+  #frise { display: block; width: 100%; height: 120px; touch-action: none; user-select: none; }
+  #frise .axe { font: 11px system-ui, sans-serif; fill: var(--gris); }
+  #frise .base { stroke: var(--gris-clair); stroke-width: 1; }
+  #frise .grille { stroke: var(--trait); stroke-width: 1; }
+  #frise .zone { fill: var(--encre); opacity: .06; }
+  #frise .survol { fill: var(--encre); opacity: .05; }
+  #bulle {
+    position: absolute; pointer-events: none; z-index: 3;
+    background: var(--encre); color: var(--papier); border-radius: 6px;
+    padding: 8px 10px; font: 13px/1.45 system-ui, sans-serif; white-space: nowrap;
+    box-shadow: 0 4px 14px rgba(0,0,0,.2);
+  }
+  #bulle .an { font-weight: 600; margin-bottom: 2px; }
+  #bulle .l { display: flex; align-items: center; gap: 6px; }
+  #bulle .l b { margin-left: auto; padding-left: 12px; font-weight: 600; }
+  #effacer-periode { font-size: 13px; }
+
+  /* Revues : une couleur et un nom, les mêmes partout */
+  .revue {
+    display: inline-block; font: 600 12px/1 system-ui, sans-serif; padding: 4px 7px; border-radius: 4px; white-space: nowrap;
+    background: var(--r, #555); color: #fff;
+  }
+  .revue.cahiers { background: var(--jaune); color: var(--encre); }
+  .cahiers { --r: var(--rv-cahiers); }
+  .positif { --r: var(--rv-positif); }
+  .presence { --r: var(--rv-presence); }
+  .gazette { --r: var(--rv-gazette); }
+  .sas { --r: var(--rv-sas); }
+  .scope { --r: var(--rv-scope); }
+  #choix-revues { margin-bottom: 14px; }
+  #choix-revues .filtre { font-size: 15px; padding: 9px 13px; }
+  .point { width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--r); }
+  .bloc-revue { margin: 26px 0 34px; scroll-margin-top: calc(var(--h-tete, 150px) + 10px); }
+  .bloc-revue > header {
+    position: static; background: none; color: inherit; padding: 0 0 8px; margin-bottom: 12px;
+    display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; border-bottom: 3px solid var(--r);
+  }
+  .bloc-revue > header h2 { margin: 0; font: 600 25px/1.2 Georgia, "Times New Roman", serif; }
+  .bloc-revue > header span { color: var(--gris); font-size: 14px; }
+  .bloc-revue .suite, #ecouter-liste .suite { display: block; margin: 4px auto 0; }
+  /* À écouter */
+  #ecoute:empty { display: none; }
+  #ecoute { margin: 22px 0 6px; }
+  #ecoute h2 { margin: 0 0 8px; font: 600 20px/1.2 Georgia, "Times New Roman", serif; }
+  #ecoute h2 small { font: 14px system-ui, sans-serif; color: var(--gris); margin-left: 6px; }
+  .revue.ecoute { --r: var(--encre); }
+  .ecoute-lien {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; background: var(--carte); color: var(--encre);
+    border: 1px solid var(--trait); border-radius: 10px; padding: 10px 14px; margin-bottom: 8px; text-decoration: none;
+  }
+  .ecoute-lien:hover { border-color: var(--encre); }
+  .ecoute-lien strong { font: 600 17px/1.3 Georgia, "Times New Roman", serif; }
+  .ecoute-lien .infos { color: var(--gris); font-size: 14px; }
+  .ecoute-lien .duree { margin-left: auto; font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+  .revue.ecoute.autre { --r: #6b6558; }
+  .ecoute-lien strong small { font: 14px system-ui, sans-serif; color: var(--gris); }
+  .langue { border: 1px solid var(--trait); border-radius: 5px; padding: 0 6px; font-size: 12.5px; }
+  .ecoute-details summary, #ecoute details summary { cursor: pointer; color: var(--gris); padding: 4px 0 8px; }
+  .ecoute-plus { color: var(--gris); font-size: 14px; margin: 2px 0 10px; }
+  .ecoute-plus a { color: inherit; }
+  .ecoute-plus > details { display: inline; }
+  .ecoute-plus > details > summary { display: inline; padding: 0; cursor: pointer; text-decoration: underline; list-style: none; }
+  .ecoute-plus > details > summary::-webkit-details-marker { display: none; }
+  .ajout { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+  .ajout input { flex: 1 1 200px; min-width: 0; font: inherit; padding: 9px 12px; border: 1px solid var(--trait); border-radius: 6px; background: var(--carte); color: var(--encre); }
+  .ajout input[name=lien] { flex-basis: 280px; }
+  .ajout-etat { margin: 4px 0; color: var(--encre); }
+  .ajout-etat:empty { display: none; }
+  .filtre.vers-ecoute { border-style: dashed; }
+  a.lecture { text-decoration: none; }
+  .absentes { color: var(--gris); font-size: 14px; }
+  .accueil-revues { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 10px; text-align: left; margin: 0 0 26px; }
+  .accueil-revues button {
+    display: block; text-align: left; background: var(--carte); color: var(--encre); border: 1px solid var(--trait);
+    border-top: 4px solid var(--r); border-radius: 8px; padding: 12px 14px; font: 600 18px/1.25 Georgia, "Times New Roman", serif;
+  }
+  .accueil-revues button:hover { border-color: var(--encre); border-top-color: var(--r); }
+  .accueil-revues button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--encre); }
+  .accueil-revues small { display: block; margin-top: 4px; font: 13px/1.4 system-ui, sans-serif; color: var(--gris); }
+  .lectures-revue { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+  .lectures-revue .revue { min-width: 104px; text-align: center; }
+
+  /* Résultats */
+  .carte {
+    display: grid; grid-template-columns: 150px 1fr; gap: 18px;
+    background: var(--carte); border: 1px solid var(--trait); border-radius: 10px;
+    padding: 16px; margin-bottom: 14px;
+  }
+  .vignette {
+    width: 150px; aspect-ratio: 3 / 4; object-fit: cover; object-position: top;
+    border: 1px solid var(--trait); border-radius: 4px; background: #eee;
+    cursor: zoom-in; display: block;
+  }
+  .carte h2 { margin: 0 0 6px; font: 600 21px/1.2 Georgia, "Times New Roman", serif; }
+  .carte h2 .date {
+    font: 15px/1 system-ui, sans-serif; color: var(--gris); margin-left: 10px; white-space: nowrap;
+  }
+  .pages { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+  .puce {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 13px; padding: 2px 8px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--trait); background: var(--papier); color: var(--encre);
+  }
+  .puce .pastille { width: 7px; height: 7px; border-radius: 2px; }
+  .puce.forte { background: var(--jaune-doux); border-color: #e7cf63; font-weight: 600; }
+  .puce:hover { border-color: var(--encre); }
+  .extrait {
+    margin: 8px 0 0; padding: 8px 10px; border-left: 3px solid var(--trait);
+    font: 15px/1.5 Georgia, "Times New Roman", serif; cursor: pointer;
+  }
+  .extrait:hover { background: #fbf8f0; }
+  .extrait .ref {
+    font: 600 12px/1 system-ui, sans-serif; color: var(--gris); margin-right: 6px;
+    text-transform: uppercase; letter-spacing: .04em;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px; vertical-align: 1px;
+    font: 12px/1 system-ui, sans-serif; color: var(--gris);
+    border: 1px solid var(--trait); border-radius: 4px; padding: 3px 6px; margin-left: 4px;
+  }
+  .badge.type { color: var(--encre); font-weight: 600; background: var(--papier); }
+  .badge.type .pastille { width: 8px; height: 8px; border-radius: 2px; }
+  .badge.real { background: var(--bleu-doux); border-color: #a9d3f5; color: #164a73; }
+  mark { background: var(--jaune-doux); color: inherit; padding: 0 1px; border-radius: 2px; }
+  mark.r { background: var(--bleu-doux); }
+  .accueil { text-align: center; padding: 50px 0; color: var(--gris); }
+  .accueil .chiffres { font: 28px/1.3 Georgia, serif; color: var(--encre); margin-bottom: 18px; }
+  .exemples { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  footer { text-align: center; padding: 10px 0 30px; color: var(--gris); font-size: 13px; }
+
+  /* Onglets */
+  .tete { display: flex; align-items: baseline; gap: 26px; flex-wrap: wrap; margin-bottom: 12px; }
+  .tete h1 { margin: 0; }
+  .onglets { display: flex; gap: 4px; }
+  .onglets button {
+    background: transparent; color: #b9b4a8; font: 15px/1 system-ui, sans-serif;
+    padding: 6px 10px 8px; border-radius: 0; border-bottom: 2px solid transparent;
+  }
+  .onglets button:hover { color: var(--papier); }
+  .onglets button[aria-current="page"] { color: var(--papier); border-bottom-color: var(--jaune); font-weight: 600; }
+
+  /* Tops annuels */
+  .decennies { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 18px; font-size: 14px; color: var(--gris); }
+  .decennies a { color: var(--encre); }
+  .tops-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 14px; align-items: start; }
+  .top { background: var(--carte); border: 1px solid var(--trait); border-radius: 10px; padding: 14px 16px 10px; scroll-margin-top: calc(var(--h-tete, 120px) + 12px); }
+  .top header {
+    position: static; background: none; color: inherit; padding: 0; margin-bottom: 6px;
+    display: flex; align-items: baseline; gap: 10px;
+  }
+  .top h2 { margin: 0; font: 600 24px/1.1 Georgia, "Times New Roman", serif; }
+  .top .source {
+    margin-left: auto; background: none; border: 0; padding: 2px 0; border-radius: 0; font: 13px/1.2 system-ui, sans-serif;
+    color: var(--gris); text-decoration: underline; cursor: pointer;
+  }
+  .top .source:hover { color: var(--encre); }
+  .top .note { margin: 0 0 6px; font-size: 13px; line-height: 1.4; color: var(--gris); }
+  .top ol { list-style: none; margin: 0; padding: 0; }
+  .top li button {
+    display: grid; grid-template-columns: 22px 1fr auto; gap: 8px; align-items: baseline; width: 100%;
+    background: none; border: 0; border-radius: 5px; padding: 4px 6px; margin: 0 -6px; width: calc(100% + 12px);
+    text-align: left; color: inherit; font: 15px/1.35 system-ui, sans-serif; cursor: pointer;
+  }
+  .top li button:hover { background: #f6efdb; }
+  .top .rang { color: var(--gris); font-variant-numeric: tabular-nums; text-align: right; }
+  .top .film { font-family: Georgia, "Times New Roman", serif; font-size: 16px; }
+  .top .real { color: var(--gris); font-size: 13px; }
+  .etat { font: 12px/1 system-ui, sans-serif; padding: 4px 7px; border-radius: 4px; white-space: nowrap; }
+  .etat.vu { background: var(--encre); color: var(--papier); }
+  .etat.avoir { background: var(--jaune-doux); color: var(--encre); }
+  .top.trou { background: none; border-style: dashed; }
+  .top.trou h2 { color: var(--gris); font-size: 20px; }
+  :focus-visible { outline: 2px solid #257de0; outline-offset: 2px; }
+
+  /* Mes films */
+  .films-outils { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+  .films-outils .filtres { margin: 0; }
+  .films-outils input, .films-outils select {
+    font-size: 14px; padding: 7px 10px; background: var(--carte); color: var(--encre); border: 1px solid var(--trait);
+  }
+  .films-outils input { flex: 1 1 160px; }
+  .ligne-film { background: var(--carte); border: 1px solid var(--trait); border-radius: 10px; padding: 12px 16px; margin-bottom: 10px; }
+  .ligne-film .haut { display: flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; }
+  .ligne-film .titre {
+    background: none; border: 0; padding: 0; border-radius: 3px; color: inherit; text-align: left; cursor: pointer;
+    font: 600 19px/1.25 Georgia, "Times New Roman", serif;
+  }
+  .ligne-film .titre:hover { text-decoration: underline; }
+  .ligne-film .infos { color: var(--gris); font-size: 14px; }
+  .ligne-film .etat { margin-left: auto; }
+  .ligne-film .lectures { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center; }
+  .lecture {
+    display: inline-flex; align-items: center; gap: 6px; font: 14px/1.2 system-ui, sans-serif; font-weight: 400;
+    padding: 6px 10px; border-radius: 6px; border: 1px solid var(--trait); background: var(--papier); color: var(--encre);
+  }
+  .lecture:hover { border-color: var(--encre); }
+  .lecture.epoque { background: var(--jaune-doux); border-color: #e7cf63; font-weight: 600; }
+  .ligne-film .rien { color: var(--gris); font-size: 14px; }
+  .homonymes { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+  /* Cinéastes */
+  .lien-real { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; border-radius: 3px;
+    text-decoration: underline; text-decoration-color: var(--gris-clair); text-underline-offset: 3px; }
+  .lien-real:hover { color: var(--encre); text-decoration-color: currentColor; }
+  .top [data-real]:hover { text-decoration: underline; color: var(--encre); }
+  .recherche-real { display: flex; gap: 8px; margin: 0 0 16px; }
+  .recherche-real input { flex: 1; min-width: 0; font-size: 16px; padding: 10px 12px; border-radius: 6px;
+    background: var(--carte); color: var(--encre); border: 1px solid var(--trait); }
+  .grille-reals { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+  .grille-reals button { text-align: left; background: var(--carte); color: var(--encre); border: 1px solid var(--trait);
+    border-radius: 8px; padding: 10px 12px; cursor: pointer; font: 600 16px/1.25 Georgia, "Times New Roman", serif; }
+  .grille-reals button:hover { border-color: var(--encre); }
+  .grille-reals small { display: block; margin-top: 3px; font: 13px system-ui, sans-serif; color: var(--gris); }
+  #real-fiche h2 { font: 600 30px/1.2 Georgia, "Times New Roman", serif; margin: 6px 0 4px; }
+  #real-fiche h3 { font: 600 20px/1.25 Georgia, "Times New Roman", serif; margin: 26px 0 8px; }
+  #real-fiche h3 small { font: 14px system-ui, sans-serif; color: var(--gris); margin-left: 6px; }
+  #real-fiche .note { color: var(--gris); font-size: 14px; margin: 0 0 8px; }
+  #real-frise { margin-top: 16px; }
+  .papier { display: block; width: 100%; text-align: left; background: var(--carte); color: var(--encre); cursor: pointer;
+    border: 1px solid var(--trait); border-radius: 8px; padding: 10px 14px; margin-bottom: 8px;
+    font: 15px/1.45 system-ui, sans-serif; font-weight: 400; }
+  .papier:hover { border-color: var(--encre); }
+  .papier .haut { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+  .papier .films { color: var(--gris); }
+  .papier .citation { display: block; margin-top: 4px; font: 14px/1.5 Georgia, "Times New Roman", serif; color: var(--gris); }
+  .places { columns: 2 300px; padding: 0; margin: 0; list-style: none; }
+  .places li { break-inside: avoid; padding: 4px 0; }
+
+  /* À lire */
+  .onglets button { white-space: nowrap; }
+  @media (max-width: 480px) { .onglets { margin: 0 -8px; flex-wrap: wrap; } .onglets button { padding-left: 7px; padding-right: 7px; font-size: 15px; } }
+  #jour { background: var(--carte); border: 1px solid var(--trait); border-radius: 12px; padding: 18px; margin-bottom: 8px;
+    display: grid; grid-template-columns: 230px 1fr; gap: 20px; align-items: start; }
+  #jour:empty { display: none; }
+  #jour .apercu { padding: 0; border: 1px solid var(--trait); background: var(--papier); cursor: zoom-in; border-radius: 4px; overflow: hidden;
+    display: block; width: 100%; min-height: 150px; }
+  #jour .apercu img { display: block; width: 100%; }
+  #jour h2 { font: 600 26px/1.2 Georgia, "Times New Roman", serif; margin: 4px 0 4px; }
+  #jour .sur { color: var(--gris); font-size: 14px; margin: 0; }
+  #jour .ou { margin: 12px 0; font-size: 16px; }
+  .boutons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .lu-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .lu-form input { flex: 1 1 200px; min-width: 0; font-size: 15px; padding: 8px 10px; border-radius: 6px;
+    background: var(--papier); color: var(--encre); border: 1px solid var(--trait); }
+  .filtre.plein { background: #f5c400; border-color: #f5c400; color: #161512; font-weight: 600; }
+  #lire-message { background: var(--jaune-doux); color: #161512; border-radius: 8px; padding: 10px 14px; margin: 0 0 14px; }
+  #lire-message button { background: none; border: 0; padding: 0; margin-left: 6px; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
+  #vue-alire h3 { font: 600 20px/1.25 Georgia, "Times New Roman", serif; margin: 26px 0 8px; }
+  #vue-alire h3 small { font: 14px system-ui, sans-serif; color: var(--gris); margin-left: 6px; }
+  #vue-alire .note { color: var(--gris); font-size: 14px; }
+  .papier .mot { display: block; margin-top: 4px; font: italic 15px/1.45 Georgia, "Times New Roman", serif; }
+  @media (max-width: 640px) { #jour { grid-template-columns: 1fr; } #jour .apercu { max-height: 200px; } }
+
+  /* Visionneuse */
+  #vue {
+    position: fixed; inset: 0; z-index: 10; background: rgba(15, 14, 12, .94);
+    display: none; flex-direction: column;
+  }
+  #vue.ouverte { display: flex; }
+  .vue-haut {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    padding: 10px 16px; color: var(--papier);
+  }
+  .vue-haut .titre { font: 600 17px Georgia, serif; margin-right: auto; }
+  .vue-haut .titre small { font: 14px system-ui, sans-serif; color: #b9b4a8; margin-left: 8px; }
+  .vue-haut button, .vue-haut a {
+    font: 14px system-ui, sans-serif; padding: 7px 12px; border-radius: 6px;
+    background: #2c2a26; color: var(--papier); border: 1px solid #45423b; text-decoration: none;
+    font-weight: 400; cursor: pointer;
+  }
+  .vue-haut button:hover, .vue-haut a:hover { border-color: var(--jaune); }
+  .vue-haut button:disabled { opacity: .35; cursor: default; border-color: #45423b; }
+  .vue-haut .jaune { background: var(--jaune); color: var(--encre); border-color: var(--jaune); font-weight: 600; }
+  #garde, #lu {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 16px 8px; padding: 12px;
+    background: #24221e; border: 1px solid #45423b; border-radius: 8px; color: var(--papier);
+    font: 14px system-ui, sans-serif;
+  }
+  #garde[hidden], #lu[hidden] { display: none; }
+  #garde input, #lu input {
+    font: 15px system-ui, sans-serif; padding: 8px 10px; min-width: 0; border-radius: 6px;
+    border: 1px solid #45423b; background: var(--carte); color: var(--encre);
+  }
+  #garde-film { flex: 1 1 200px; }
+  #garde-mot, #lu-mot { flex: 2 1 260px; }
+  #garde button, #lu button { font: 600 14px system-ui, sans-serif; padding: 8px 14px; border-radius: 6px; cursor: pointer; }
+  #garde button:disabled, #lu button:disabled { opacity: .4; cursor: default; }
+  #garde-ou, #lu-ou { flex: 1 0 100%; color: #b9b4a8; }
+  #garde-ou button, #lu-ou button { background: none; border: 0; padding: 0 4px; color: var(--jaune); text-decoration: underline; font-weight: 400; }
+  .vue-corps { flex: 1; overflow: auto; text-align: center; padding: 0 16px 16px; position: relative; }
+  #grande {
+    max-height: calc(100vh - 80px); max-width: 100%; background: #fff;
+    box-shadow: 0 6px 30px rgba(0,0,0,.5); cursor: zoom-in;
+  }
+  #grande.zoom { max-height: none; max-width: none; width: min(1400px, 100%); cursor: zoom-out; }
+  #chargement { position: absolute; top: 40%; left: 0; right: 0; color: #b9b4a8; display: none; }
+  .aide { color: #8d887d; font: 12px system-ui, sans-serif; padding: 0 16px 8px; text-align: center; }
+
+  @media (max-width: 640px) {
+    .carte { grid-template-columns: 1fr; }
+    .vignette { width: 100%; aspect-ratio: auto; max-height: 220px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="barre">
+    <div class="tete">
+      <h1>Revues de cinéma <span>— archives</span></h1>
+      <nav class="onglets" aria-label="Rubriques">
+        <button data-onglet="recherche" aria-current="page">Recherche</button>
+        <button data-onglet="alire">À lire</button>
+        <button data-onglet="ecouter">À écouter</button>
+        <button data-onglet="films">Mes films</button>
+        <button data-onglet="reals">Cinéastes</button>
+        <button data-onglet="tops">Tops</button>
+      </nav>
+    </div>
+    <form id="form" autocomplete="off">
+      <input id="film" placeholder="Titre du film" autofocus>
+      <input id="real" placeholder="Réalisateur (facultatif, classe mieux)">
+      <select id="tri" title="Ordre des résultats">
+        <option value="pertinence">Plus pertinents</option>
+        <option value="ancien">Plus anciens</option>
+        <option value="recent">Plus récents</option>
+      </select>
+      <button>Chercher</button>
+    </form>
+  </div>
+</header>
+
+<main>
+  <div id="vue-recherche">
+  <div id="choix-revues" class="filtres" role="group" aria-label="Choisir les revues" hidden></div>
+  <div id="resume"></div>
+  <div id="filtres" hidden></div>
+  <div id="frise-bloc" hidden>
+    <div class="frise-tete">
+      <span id="frise-titre"></span>
+      <span><span id="frise-aide">Clique sur une année, ou fais glisser pour choisir une période</span>
+        <button class="discret" id="effacer-periode" hidden>Toutes les années</button></span>
+    </div>
+    <svg id="frise" role="img" aria-label="Pages qui mentionnent le film, par année de publication"></svg>
+    <div id="bulle" hidden></div>
+  </div>
+  <div id="ecoute"></div>
+  <div id="resultats"></div>
+  </div>
+  <div id="vue-alire" hidden>
+    <p id="lire-message" role="status" hidden></p>
+    <p id="lire-resume" class="note"></p>
+    <div id="jour"></div>
+    <div id="lire-listes"></div>
+  </div>
+  <div id="vue-ecouter" hidden>
+    <p id="ecouter-resume" class="note"></p>
+    <div class="films-outils">
+      <div id="ecouter-filtres" class="filtres"></div>
+      <select id="ecouter-chaine" aria-label="Choisir une voix"></select>
+      <input id="ecouter-texte" type="search" placeholder="Filtrer : film, cinéaste ou émission" aria-label="Filtrer les écoutes">
+    </div>
+    <div id="ecouter-ajout"></div>
+    <div id="ecouter-liste"></div>
+  </div>
+  <div id="vue-films" hidden>
+    <p id="films-resume" style="margin:4px 0 14px"></p>
+    <div class="films-outils">
+      <div id="films-filtres" class="filtres"></div>
+      <select id="films-tri" aria-label="Ordre des films"></select>
+      <input id="films-texte" type="search" placeholder="Filtrer : titre ou réalisateur" aria-label="Filtrer mes films">
+    </div>
+    <div id="films-liste"></div>
+    <button id="films-plus" hidden style="display:block;margin:20px auto">Afficher plus de films</button>
+  </div>
+  <div id="vue-reals" hidden>
+    <form id="real-form" class="recherche-real" autocomplete="off">
+      <input id="real-nom" type="search" placeholder="Un cinéaste : Dumont, Varda, Wong Kar-wai…" aria-label="Nom du cinéaste">
+      <button class="filtre">Voir sa page</button>
+    </form>
+    <div id="real-liste">
+      <p id="real-resume"></p>
+      <div id="real-grille" class="grille-reals"></div>
+      <button id="real-plus" hidden style="display:block;margin:20px auto">Afficher plus de cinéastes</button>
+    </div>
+    <div id="real-fiche" hidden></div>
+  </div>
+  <div id="vue-tops" hidden>
+    <p id="tops-resume" style="margin:4px 0 14px"></p>
+    <div id="tops-filtres" class="filtres"></div>
+    <div id="tops-decennies" class="decennies"></div>
+    <div id="tops-grille" class="tops-grille"></div>
+  </div>
+</main>
+<footer><button class="discret" id="arreter">Arrêter le site</button></footer>
+
+<div id="vue" aria-modal="true" role="dialog">
+  <div class="vue-haut">
+    <div class="titre"><span id="vue-titre"></span><small id="vue-page"></small></div>
+    <button id="m-prec" title="Page précédente qui mentionne le film">‹ mention</button>
+    <button id="p-prec" title="Page précédente (←)">‹ page</button>
+    <button id="p-suiv" title="Page suivante (→)">page ›</button>
+    <button id="m-suiv" title="Page suivante qui mentionne le film">mention ›</button>
+    <button id="garder" aria-expanded="false" aria-controls="garde">☆ Garder cette page</button>
+    <button id="vue-lu" hidden aria-expanded="false" aria-controls="lu">✓ C’est lu</button>
+    <a id="vue-pdf" class="jaune" target="_blank">Ouvrir le PDF</a>
+    <button id="fermer" title="Fermer (Échap)">✕</button>
+  </div>
+  <form id="garde" hidden autocomplete="off">
+    <input id="garde-film" list="garde-films" placeholder="Pour quel film ?" aria-label="Film">
+    <datalist id="garde-films"></datalist>
+    <input id="garde-mot" maxlength="2000" placeholder="Un mot à toi (facultatif)" aria-label="Un mot à toi, facultatif">
+    <button id="garde-ok">Garder</button>
+    <div id="garde-ou" role="status"></div>
+  </form>
+  <form id="lu" hidden autocomplete="off">
+    <input id="lu-mot" maxlength="2000" placeholder="Un mot à toi (facultatif)" aria-label="Un mot à toi, facultatif">
+    <button>Noter comme lu</button>
+    <div id="lu-ou" role="status"></div>
+  </form>
+  <div class="aide">← → pour tourner les pages · clic sur la page pour zoomer · Échap pour fermer</div>
+  <div class="vue-corps">
+    <div id="chargement">Chargement…</div>
+    <img id="grande" alt="">
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const TYPES = ["critique", "entretien", "liste", "mention"];
+const NOMS = {critique: "Critique / article", entretien: "Entretien", liste: "Liste / palmarès", mention: "Simple mention"};
+const NOMS_PLURIEL = {critique: "Critiques / articles", entretien: "Entretiens", liste: "Listes / palmarès", mention: "Simples mentions"};
+const AIDE = {
+  critique: "La page parle vraiment du film (plusieurs mentions, ou un article sur plusieurs pages)",
+  entretien: "Entretien où le film est évoqué",
+  liste: "Palmarès, top 10, tableau d'étoiles, filmographie ou index",
+  mention: "Le film est juste cité en passant",
+};
+const couleur = t => `var(--t-${t})`;
+const PAR_LOT = 25, PAR_BLOC = 3;      // numéros montrés : quand une seule revue est choisie, quand il y en a plusieurs
+let etat = {film: "", real: "", tri: "pertinence", type: "", de: "", a: "", rv: ""};   // rv : « positif,sas », vide = toutes
+let derniers = null, bornes = null, demande = 0;
+let vue = null; // {doc, page}
+
+/* ---------- surlignage sans tenir compte des accents ni des majuscules ---------- */
+const plat = s => Array.from(s, c => (c.normalize("NFD")[0] || c).toLowerCase()[0] || c);
+const echap = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+
+function surligner(texte, termes) {
+  const car = Array.from(texte), p = plat(texte).join("");
+  const marques = new Array(car.length).fill(null);
+  termes.forEach(([t, cls]) => {
+    if (!t) return;
+    const c = plat(t).join("");
+    let i = p.indexOf(c);
+    while (i >= 0 && c.length) {
+      for (let k = i; k < i + c.length; k++) if (!marques[k]) marques[k] = cls;
+      i = p.indexOf(c, i + c.length);
+    }
+  });
+  let out = "", cur = null;
+  car.forEach((ch, k) => {
+    if (marques[k] !== cur) {
+      if (cur !== null) out += "</mark>";
+      if (marques[k] !== null) out += marques[k] ? `<mark class="${marques[k]}">` : "<mark>";
+      cur = marques[k];
+    }
+    out += echap(ch);
+  });
+  return out + (cur !== null ? "</mark>" : "");
+}
+
+/* ---------- revues ---------- */
+const revue = code => bornes?.revues.find(r => r.code === code) || {code, nom: code, court: code};
+const etiquette = x => `<span class="revue ${x.revue}">${echap(revue(x.revue).court)}</span>`;
+// « n°299 · janvier 1986 », « printemps 1964 », ou le titre pour un livre ou un dossier
+const nomNumero = x => x.numero ? `n°${echap(x.numero)}` : x.titre === revue(x.revue).nom ? "" : echap(x.titre.replace(/^(Positif|Sight and Sound), /, ""));
+const lieuSeul = x => [nomNumero(x), echap(x.date), `p. ${x.page}${x.fin > x.page ? `-${x.fin}` : ""}`].filter(Boolean).join(" · ");
+const choisies = () => etat.rv ? etat.rv.split(",") : [];
+
+// boutons en haut de la recherche : on peut en cocher plusieurs ; aucun = toutes
+function dessinerRevues() {
+  const l = choisies(), nb = derniers?.revues;
+  $("#choix-revues").hidden = !bornes;
+  if (!bornes) return;
+  $("#choix-revues").innerHTML = `<button class="filtre${l.length ? "" : " actif"}" aria-pressed="${!l.length}" data-revue="">Toutes les revues</button>` +
+    bornes.revues.map(r => `<button class="filtre${l.includes(r.code) ? " actif" : ""}" aria-pressed="${l.includes(r.code)}" data-revue="${r.code}"
+      ${nb && !nb[r.code].numeros && !l.includes(r.code) ? "disabled" : ""}><span class="point ${r.code}"></span>${echap(r.court)}${nb ? ` <span class="nb">${nb[r.code].numeros}</span>` : ""}</button>`).join("");
+}
+function basculerRevue(code) {
+  const l = choisies();
+  const suite = !code ? [] : l.includes(code) ? l.filter(x => x !== code) : [...l, code];
+  const rv = suite.length === bornes.revues.length ? "" : bornes.revues.map(r => r.code).filter(c => suite.includes(c)).join(",");
+  if (etat.film) lancer({rv}); else { etat.rv = rv; accueil(); }
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-revue]"); if (!b) return;
+  const ou = b.closest("#choix-revues") ? "#choix-revues" : "#resultats";
+  basculerRevue(b.dataset.revue);
+  setTimeout(() => $(`${ou} [data-revue="${b.dataset.revue}"]`)?.focus({preventScroll: true}), 0);
+});
+
+/* ---------- à écouter ---------- */
+const duree = s => { const m = Math.round(s / 60); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")}`; };
+const jourMois = d => d ? new Date(d + "T12:00").toLocaleDateString("fr", {day: "numeric", month: "long", year: "numeric"}) : "";
+const ouEcouter = url => url.includes("youtube.com") ? "YouTube" : url.includes("soundcloud.com") ? "SoundCloud" : url.includes("dailymotion.com") ? "Dailymotion" : url.includes("harvardfilmarchive") ? "site de Harvard" : "podcast";
+// une émission : ce dont elle parle, à quelle minute, sa date, sa durée ; le lien s'ouvre à côté
+const nomEcoute = x => x.chaine === "begaudeau" ? "Bégaudeau" : x.emission;
+function lienEcoute(x, mention = "") {
+  const lui = x.chaine === "begaudeau", typo = t => echap(t.replace(/'/g, "’"));
+  const titre = lui && x.films.length ? x.films.join(" / ") : x.titre;
+  const infos = [mention, x.debut && `à partir de ${duree(x.debut)}`, typo(lui ? x.emission : x.avec.replace(/^with /, "avec ").replace(/^in conversation$/, "grand entretien")),
+    jourMois(x.date), ouEcouter(x.url), x.langue === "en" && '<span class="langue">en anglais</span>'];
+  return `<a class="ecoute-lien" href="${echap(x.url)}" target="_blank" rel="noopener">
+    <span class="revue ecoute${lui ? "" : " autre"}">${echap(nomEcoute(x))}</span><strong>${typo(titre)}${!lui && x.r ? ` <small>${typo(x.r)}</small>` : ""}</strong>
+    <span class="infos">${infos.filter(Boolean).join(" · ")}</span>
+    ${x.duree ? `<span class="duree">▶ ${duree(x.duree)}</span>` : '<span class="duree">▶</span>'}</a>`;
+}
+// les premières écoutes, le reste replié
+function listeEcoutes(l, max = 5) {
+  const liens = l.map(x => lienEcoute(x)), reste = liens.length - max;
+  return reste < 2 ? liens.join("") : liens.slice(0, max).join("") +
+    `<details class="ecoute-details"><summary>Voir les ${reste} autres</summary>${liens.slice(max).join("")}</details>`;
+}
+function dessinerEcoute() {
+  const {film = [], cineaste = [], nom = "", real = ""} = derniers?.ecoutes || {};
+  $("#ecoute").innerHTML = `<h2>À écouter <small>entretiens, ciné-clubs et conférences</small></h2>` +
+    (film.length || cineaste.length ? "" : '<p class="note">Rien dans la liste pour ce film.</p>') + listeEcoutes(film) +
+    (!cineaste.length ? "" : nom ? listeEcoutes(cineaste) :
+      `<details${film.length ? "" : " open"}><summary>${film.length ? "Aussi sur" : "Rien sur ce film, mais sur"} le même cinéaste (${cineaste.length})</summary>${listeEcoutes(cineaste)}</details>`) +
+    ilManque(nom ? "" : etat.film, nom || etat.real, nom || etat.real || real);
+}
+// YouTube ne donne pas la liste complète des chaînes : de quoi chercher là-bas, et ajouter ce qu'on y trouve
+function ilManque(film = "", real = "", qui = real) {
+  const sujet = [film, qui].filter(Boolean).join(" ");
+  const chercher = (mots, nom) => `<a href="https://www.youtube.com/results?${echap(new URLSearchParams({search_query: mots, sp: "EgIYAg%3D%3D"}))}" target="_blank" rel="noopener">${nom}</a>`;   // sp : plus de 20 minutes
+  return `<div class="ecoute-plus">${film || real ? `Chercher d’autres longues vidéos sur YouTube : ${chercher(`${sujet} analyse`, "en français")}, ${
+    chercher(`${sujet} film interview discussion`, "en anglais")} ou ${chercher(`Bégaudeau ${sujet}`, "avec Bégaudeau")} · ` : ""}<details>
+    <summary>Ajouter un lien YouTube</summary>
+    <form class="ajout" autocomplete="off">
+      <input name="lien" required maxlength="300" placeholder="Lien de la vidéo" aria-label="Lien de la vidéo YouTube">
+      <input name="film" required maxlength="200" placeholder="Quel film ?" aria-label="Film dont parle la vidéo" value="${echap(film)}">
+      <input name="real" maxlength="200" placeholder="Cinéaste (facultatif)" aria-label="Cinéaste, facultatif" value="${echap(real)}">
+      <button>Ajouter</button>
+    </form></details><p class="ajout-etat" role="status"></p></div>`;
+}
+// après un ajout ou une annulation : la liste affichée est relue
+async function relireEcoutes(dans) {
+  donneesEcoutes = null;      // relue à la prochaine ouverture de l'onglet
+  if (dans.closest("#vue-ecouter")) {
+    await chargerEcoutes().catch(() => {});
+    if (donneesEcoutes) dessinerEcoutes();
+    return dans;
+  }
+  if (!etat.film) return dans;
+  const p = {q: etat.film, r: etat.real, rv: etat.rv};
+  const rep = await fetch("/api/recherche?" + new URLSearchParams(p)).then(x => x.json()).catch(() => null);
+  if (rep && derniers) { derniers.ecoutes = rep.ecoutes; dessinerEcoute(); dessinerFiltres(); }
+  return $("#ecoute .ecoute-plus");
+}
+document.addEventListener("submit", async e => {
+  const f = e.target.closest(".ajout"); if (!f) return;
+  e.preventDefault();
+  const bloc = f.closest(".ecoute-plus"), b = f.querySelector("button");
+  b.disabled = true; bloc.querySelector(".ajout-etat").textContent = "Un instant…";
+  const r = await envoyer("/api/ecoutes/ajouter", {lien: f.lien.value, film: f.film.value, real: f.real.value});
+  b.disabled = false;
+  if (r.erreur) { bloc.querySelector(".ajout-etat").textContent = r.erreur; return; }
+  f.lien.value = "";
+  const la = await relireEcoutes(bloc);
+  la.querySelector(".ajout-etat").innerHTML = `Ajouté pour « ${echap(r.film)} » : ${echap(r.titre)} (${echap(r.chaine)}).` +
+    (r.nouveau ? ` <button class="discret" data-retirer="${echap(r.id)}">Annuler</button>` : "");
+});
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-retirer]"); if (!b) return;
+  b.disabled = true; b.textContent = "Un instant…";
+  const bloc = b.closest(".ecoute-plus"), r = await envoyer("/api/ecoutes/retirer", {id: b.dataset.retirer});
+  (r.erreur ? bloc : await relireEcoutes(bloc)).querySelector(".ajout-etat").textContent = r.erreur || "C’est annulé.";
+});
+
+let donneesEcoutes = null, vueEcoutes = {filtre: "", chaine: "", texte: "", nb: 60};
+const FILTRES_ECOUTES = {"": "Tout", vu: "Films vus", avoir: "Dans « À voir »"};
+async function chargerEcoutes() {
+  const rep = await fetch("/api/ecoutes");
+  if (!rep.ok) throw new Error(rep.status);
+  donneesEcoutes = await rep.json();
+}
+// émissions sur un film du coffre (pour « Mes films »)
+const ecoutesDe = f => (donneesEcoutes?.ecoutes || []).flatMap(e => e.coffre.filter(c => c.id === f.id).map(c => ({...e, ...c, titre: e.titre})));
+async function afficherEcoutes(pousser = true, retour = null) {
+  montrerOnglet("ecouter");
+  if (pousser) history.pushState(null, "", "?ecouter=1");
+  $("#film").value = ""; $("#real").value = "";
+  if (!donneesEcoutes) $("#ecouter-resume").textContent = "Chargement…";
+  try { await chargerEcoutes(); }
+  catch { $("#ecouter-resume").textContent = "Impossible de lire la liste. Arrête le site puis relance-le avec le raccourci du bureau."; return; }
+  if (onglet !== "ecouter") return;
+  dessinerEcoutes();
+  if (retour?.y) scrollTo(0, retour.y);
+}
+// tous les mots tapés, dans n'importe quel ordre, sans accents ni apostrophes (« lenfance » trouve « L'Enfance »)
+const motsDe = t => plat(t).join("").match(/[a-z0-9]+/g) || [];
+const contientMots = (texte, mots) => { const l = motsDe(texte), colle = l.join(""), espace = l.join(" "); return mots.every(m => espace.includes(m) || m.length > 4 && colle.includes(m)); };
+function dessinerEcoutes() {
+  if (!$("#ecouter-ajout").innerHTML) $("#ecouter-ajout").innerHTML = ilManque();
+  const v = vueEcoutes, dans = (e, k) => !k || e.coffre.some(c => c.etat === k), t = motsDe(v.texte);
+  const deLa = (e, c) => !c || (c === "fr" || c === "en" ? e.langue === c : e.chaine === c);
+  const l = donneesEcoutes.ecoutes.filter(e => deLa(e, v.chaine));
+  $("#ecouter-resume").innerHTML = `<strong>${l.length.toLocaleString("fr")}</strong> émissions, ciné-clubs et conférences sur le cinéma, soit
+    <strong>${Math.round(l.reduce((n, e) => n + e.duree, 0) / 3600).toLocaleString("fr")}</strong> heures. Les plus récents d’abord. Les films y sont racontés en entier : attention à ceux que tu n’as pas vus.`;
+  $("#ecouter-filtres").innerHTML = Object.entries(FILTRES_ECOUTES).map(([k, nom]) =>
+    `<button class="filtre${v.filtre === k ? " actif" : ""}" aria-pressed="${v.filtre === k}" data-ecoutes="${k}">${nom} <span class="nb">${l.filter(e => dans(e, k)).length}</span></button>`).join("");
+  const choix = (k, nom) => `<option value="${k}"${v.chaine === k ? " selected" : ""}>${echap(nom)}</option>`;
+  const voix = langue => Object.entries(donneesEcoutes.chaines).filter(([, c]) => c.langue === langue && c.nb).map(([k, c]) => choix(k, `${c.nom} (${c.nb})`)).join("");
+  $("#ecouter-chaine").innerHTML = choix("", "Toutes les voix") + `<optgroup label="En français">${choix("fr", "Tout en français")}${voix("fr")}</optgroup>` +
+    `<optgroup label="En anglais">${choix("en", "Tout en anglais")}${voix("en")}</optgroup>`;
+  const garde = l.filter(e => dans(e, v.filtre) &&
+    (!t.length || contientMots([nomEcoute(e), e.emission, e.titre, e.avec, ...e.films, ...e.cineastes, ...e.coffre.map(c => c.titre)].join(" | "), t)));
+  $("#ecouter-liste").innerHTML = garde.slice(0, v.nb).map(e => {
+    const vus = e.coffre.filter(c => c.etat === "vu"), avoir = e.coffre.filter(c => c.etat === "avoir");
+    const noms = c => e.chaine !== "begaudeau" || e.films.length > 1 ? ` : ${c.map(x => echap(x.titre.replace(/'/g, "’"))).join(", ")}` : "";
+    return lienEcoute(e, [vus.length && `<span class="etat vu">✓ vu${noms(vus)}</span>`, avoir.length && `<span class="etat avoir">à voir${noms(avoir)}</span>`].filter(Boolean).join(" "));
+  }).join("") + (garde.length > v.nb ? `<button class="suite" id="ecouter-suite">Voir la suite (${garde.length - v.nb})</button>` : "") || '<p class="note">Rien ne correspond.</p>';
+}
+$("#ecouter-filtres").addEventListener("click", e => {
+  const b = e.target.closest("[data-ecoutes]"); if (!b) return;
+  vueEcoutes.filtre = b.dataset.ecoutes; vueEcoutes.nb = 60; dessinerEcoutes();
+  $(`[data-ecoutes="${vueEcoutes.filtre}"]`).focus({preventScroll: true});
+});
+$("#ecouter-chaine").onchange = e => { vueEcoutes.chaine = e.target.value; vueEcoutes.nb = 60; dessinerEcoutes(); };
+$("#ecouter-liste").addEventListener("click", e => { if (e.target.id === "ecouter-suite") { vueEcoutes.nb += 100; dessinerEcoutes(); } });
+$("#ecouter-texte").oninput = e => { vueEcoutes.texte = e.target.value; vueEcoutes.nb = 60; if (donneesEcoutes) dessinerEcoutes(); };
+
+/* ---------- recherche ---------- */
+const urlImage = (doc, page, e, surligne) => {   // surligne : {q: "titre|autre titre", r: réalisateur}
+  const q = new URLSearchParams({doc, page, e, ...surligne});
+  return "/api/page.png?" + q;
+};
+
+function versUrl() {
+  const p = {q: etat.film};
+  if (etat.real) p.r = etat.real;
+  if (etat.tri !== "pertinence") p.tri = etat.tri;
+  if (etat.type) p.type = etat.type;
+  if (etat.de) p.de = etat.de;
+  if (etat.a) p.a = etat.a;
+  if (etat.rv) p.rv = etat.rv;
+  return "?" + new URLSearchParams(p);
+}
+
+async function lancer(maj = {}, pousser = true) {
+  montrerOnglet("recherche");
+  const moi = ++demande;   // une réponse en retard ne doit pas écraser une recherche plus récente
+  const nouvelleRecherche = ("film" in maj && maj.film !== etat.film) || ("real" in maj && maj.real !== etat.real);
+  etat = {...etat, ...maj};
+  if (nouvelleRecherche) { etat.exact = maj.exact || ""; etat.corrige = null; }
+  if (nouvelleRecherche && !("type" in maj)) { etat.type = ""; etat.de = ""; etat.a = ""; }
+  $("#film").value = etat.film; $("#real").value = etat.real; $("#tri").value = etat.tri;
+  if (pousser) history.pushState(null, "", versUrl());
+  if (!etat.film.trim()) return accueil();
+  if (nouvelleRecherche || !derniers) {
+    $("#resume").textContent = "Recherche…"; $("#resultats").innerHTML = ""; $("#ecoute").innerHTML = "";
+    $("#filtres").hidden = true; $("#frise-bloc").hidden = true;
+  }
+  const params = {q: etat.film, r: etat.real, tri: etat.tri, type: etat.type, de: etat.de, a: etat.a, rv: etat.rv, ...(etat.exact && {exact: 1})};
+  const r = await fetch("/api/recherche?" + new URLSearchParams(params)).then(x => x.json());
+  if (moi !== demande) return;
+  derniers = r;
+  if (r.corrige) {      // titre tapé autrement : la recherche continue avec le bon
+    etat.corrige = r.corrige.tape; etat.film = r.corrige.titre; etat.real = r.corrige.r;
+    $("#film").value = etat.film; $("#real").value = etat.real;
+    history.replaceState(history.state, "", versUrl());
+  }
+  $("#resultats").innerHTML = "";
+  dessinerRevues();
+  dessinerEcoute();
+  if (!r.frise.length && !r.docs.length) {
+    $("#filtres").hidden = true; $("#frise-bloc").hidden = true;
+    $("#resume").innerHTML = motCorrige() + `Aucune page ne mentionne « <strong>${echap(etat.film)}</strong> »${etat.rv ? " dans les revues choisies" : ""}. ` +
+      "Essaie le titre original, sans l’article, ou juste le nom du réalisateur (la reconnaissance du texte des scans fait des fautes)." + lienReal(etat.film, etat.real);
+    return;
+  }
+  let txt = `<strong>${r.nb_pages}</strong> pages dans <strong>${r.nb_docs}</strong> numéros`;
+  if (r.titres.length > 1) txt += ` · aussi sous ${r.titres.slice(1).map(t => `« ${echap(t)} »`).join(", ")}`;
+  if (etat.type) txt += ` · ${NOMS_PLURIEL[etat.type].toLowerCase()}`;
+  if (etat.de) txt += etat.de === etat.a ? ` · en ${etat.de}` : ` · de ${etat.de} à ${etat.a}`;
+  if (r.filtre) txt += ` · seulement les pages où « ${echap(r.realisateur)} » est cité`;
+  if (r.approx) txt += " · recherche approchée (mots proches, pas l’expression exacte)";
+  txt += {pertinence: " · les plus pertinents en premier", ancien: " · les plus anciens en premier",
+          recent: " · les plus récents en premier"}[etat.tri];
+  if (r.homonymes.length) txt += `<div class="homonymes">Plusieurs films portent ce titre. Lequel ? ${
+    r.homonymes.map(h => `<button class="puce" data-homonyme="${echap(h.r)}">${echap(h.nom)}</button>`).join("")}</div>`;
+  $("#resume").innerHTML = motCorrige() + txt + lienReal(etat.film, etat.real);
+  $("#resume").querySelectorAll("[data-homonyme]").forEach(b =>
+    b.onclick = () => lancer({real: b.dataset.homonyme}));
+  dessinerFiltres();
+  dessinerFrise();
+  if (!r.docs.length) {
+    $("#resultats").innerHTML = '<p style="color:var(--gris)">Aucun numéro avec ces filtres.</p>';
+    return;
+  }
+  dessinerBlocs();
+}
+
+const motCorrige = () => !etat.corrige ? "" :
+  `<div>Résultats pour « <strong>${echap(etat.film)}</strong> ». <button class="discret" data-exact>Chercher « ${echap(etat.corrige.film)} » tel quel</button></div>`;
+$("#resume").addEventListener("click", e => { if (e.target.closest("[data-exact]")) lancer({film: etat.corrige.film, real: etat.corrige.real, exact: "1"}); });
+
+function dessinerFiltres() {
+  const r = derniers, total = TYPES.reduce((s, t) => s + r.types[t], 0);
+  const bouton = (t, nom, nb, pastille) =>
+    `<button class="filtre${etat.type === t ? " actif" : ""}" data-type="${t}" ${nb || !t ? "" : "disabled"}
+       title="${t ? echap(AIDE[t]) : "Tous les types de page"}">
+       ${pastille ? `<span class="pastille" style="background:${couleur(t)}"></span>` : ""}
+       ${nom} <span class="nb">${nb}</span></button>`;
+  const ecoutes = r.ecoutes ? r.ecoutes.film.length || r.ecoutes.cineaste.length : 0;
+  $("#filtres").innerHTML = bouton("", "Tout", total, false) +
+    TYPES.map(t => bouton(t, NOMS_PLURIEL[t], r.types[t], true)).join("") +
+    (ecoutes ? `<button class="filtre vers-ecoute" title="Entretiens, ciné-clubs et conférences à écouter">▶ À écouter <span class="nb">${ecoutes}</span></button>` : "");
+  $("#filtres").hidden = false;
+  $("#filtres").querySelectorAll("[data-type]").forEach(b =>
+    b.onclick = () => lancer({type: b.dataset.type}));
+  const vers = $("#filtres .vers-ecoute");
+  if (vers) vers.onclick = () => scrollTo({top: scrollY + $("#ecoute").getBoundingClientRect().top - $("header").offsetHeight - 14, behavior: "smooth"});
+}
+
+/* ---------- frise : pages par année, empilées par type ---------- */
+const NS = "http://www.w3.org/2000/svg";
+let geo = null; // géométrie courante de la frise
+
+// la frise sert à la recherche et à la page d'un cinéaste
+const friseRecherche = () => ({frise: derniers?.frise || [], de: etat.de, a: etat.a, type: etat.type,
+  titre: "Pages qui mentionnent le film", choisir: (de, a) => lancer({de, a})});
+const friseReal = () => ({frise: friseDe(fiche.numeros.filter(deRevue)), de: periode.de, a: periode.a, type: "",
+  titre: `Pages qui citent ${echap(fiche.nom)}`, choisir: (de, a) => choisirPeriode(de, a)});
+const friseActive = () => onglet === "reals" ? friseReal() : friseRecherche();
+
+function dessinerFrise() {
+  const r = friseActive(), etat = r, svg = $("#frise");
+  if (!bornes || !r.frise.length) { $("#frise-bloc").hidden = true; return; }
+  $("#frise-bloc").hidden = false;
+  const L = svg.clientWidth || 980, H = 120, mg = 8, md = 8, haut = 8, bas = 20;
+  svg.setAttribute("viewBox", `0 0 ${L} ${H}`);
+  const a0 = bornes.annee_min, a1 = bornes.annee_max, n = a1 - a0 + 1;
+  const pas = (L - mg - md) / n, larg = Math.max(1, pas - 2);
+  const parAn = Object.fromEntries(r.frise.map(f => [f.annee, f]));
+  const totalAn = a => parAn[a] ? TYPES.reduce((s, t) => s + parAn[a][t], 0) : 0;
+  const max = Math.max(1, ...r.frise.map(f => totalAn(f.annee)));
+  const hUtile = H - haut - bas;
+  geo = {a0, a1, pas, mg, L, H, haut, bas, parAn, totalAn};
+
+  let html = "";
+  // zone de la période choisie
+  if (etat.de) {
+    const x0 = mg + (etat.de - a0) * pas, x1 = mg + (etat.a - a0 + 1) * pas;
+    html += `<rect class="zone" x="${x0}" y="${haut - 4}" width="${x1 - x0}" height="${hUtile + 4}" rx="3"/>`;
+  }
+  // repère du maximum
+  html += `<line class="grille" x1="${mg}" x2="${L - md}" y1="${haut}" y2="${haut}"/>`;
+  for (let a = a0; a <= a1; a++) {
+    const f = parAn[a]; if (!f) continue;
+    const dansPeriode = !etat.de || (a >= etat.de && a <= etat.a);
+    let y = H - bas;
+    TYPES.forEach(t => {
+      if (!f[t]) return;
+      const h = f[t] / max * hUtile;
+      const estompe = !dansPeriode || (etat.type && etat.type !== t);
+      // 1px de fond entre les segments empilés
+      html += `<rect x="${mg + (a - a0) * pas + 1}" y="${y - h}" width="${larg}" height="${Math.max(h - 1, 1)}"
+        fill="${couleur(t)}" opacity="${estompe ? .22 : 1}"/>`;
+      y -= h;
+    });
+  }
+  html += `<line class="base" x1="${mg}" x2="${L - md}" y1="${H - bas + .5}" y2="${H - bas + .5}"/>`;
+  // années repères (décennies)
+  for (let a = Math.ceil(a0 / 10) * 10; a <= a1; a += 10) {
+    const x = mg + (a - a0 + .5) * pas;
+    html += `<line class="grille" x1="${x}" x2="${x}" y1="${H - bas + 1}" y2="${H - bas + 5}"/>
+             <text class="axe" x="${x}" y="${H - 4}" text-anchor="middle">${a}</text>`;
+  }
+  html += `<rect class="survol" id="survol" x="0" y="${haut - 4}" width="${pas}" height="${hUtile + 4}" rx="2" visibility="hidden"/>`;
+  svg.innerHTML = html;
+  $("#frise-titre").innerHTML = `${r.titre}, par année de publication · <strong>max ${max}</strong> pages par an`;
+  $("#effacer-periode").hidden = !etat.de;
+  $("#frise-aide").hidden = !!etat.de;
+}
+
+function anneeSous(evt) {
+  const svg = $("#frise"), rect = svg.getBoundingClientRect();
+  const x = (evt.clientX - rect.left) * (geo.L / rect.width);
+  const a = geo.a0 + Math.floor((x - geo.mg) / geo.pas);
+  return Math.min(geo.a1, Math.max(geo.a0, a));
+}
+
+let glisse = null;
+$("#frise").addEventListener("pointerdown", e => {
+  if (!geo) return;
+  glisse = {debut: anneeSous(e), fin: anneeSous(e)};
+  $("#frise").setPointerCapture(e.pointerId);
+});
+$("#frise").addEventListener("pointermove", e => {
+  if (!geo) return;
+  const a = anneeSous(e);
+  const s = $("#survol");
+  if (glisse) {
+    glisse.fin = a;
+    const x0 = Math.min(glisse.debut, a), x1 = Math.max(glisse.debut, a);
+    s.setAttribute("x", geo.mg + (x0 - geo.a0) * geo.pas);
+    s.setAttribute("width", (x1 - x0 + 1) * geo.pas);
+  } else {
+    s.setAttribute("x", geo.mg + (a - geo.a0) * geo.pas);
+    s.setAttribute("width", geo.pas);
+  }
+  s.setAttribute("visibility", "visible");
+  bulle(e, glisse ? [Math.min(glisse.debut, a), Math.max(glisse.debut, a)] : [a, a]);
+});
+$("#frise").addEventListener("pointerleave", () => {
+  if (glisse) return;
+  $("#bulle").hidden = true; $("#survol")?.setAttribute("visibility", "hidden");
+});
+$("#frise").addEventListener("pointerup", () => {
+  if (!glisse) return;
+  const de = Math.min(glisse.debut, glisse.fin), a = Math.max(glisse.debut, glisse.fin);
+  glisse = null; $("#bulle").hidden = true;
+  const f = friseActive();
+  if (f.de == de && f.a == a) f.choisir("", "");   // re-clic : on enlève le filtre
+  else f.choisir(String(de), String(a));
+});
+
+function bulle(e, [de, a]) {
+  const somme = {critique: 0, entretien: 0, liste: 0, mention: 0};
+  for (let x = de; x <= a; x++) {
+    const f = geo.parAn[x]; if (f) TYPES.forEach(t => somme[t] += f[t]);
+  }
+  const total = TYPES.reduce((s, t) => s + somme[t], 0);
+  const b = $("#bulle");
+  b.innerHTML = `<div class="an">${de === a ? de : `${de} – ${a}`} · ${total} page${total > 1 ? "s" : ""}</div>` +
+    TYPES.filter(t => somme[t]).map(t =>
+      `<div class="l"><span class="pastille" style="background:${couleur(t)}"></span>${NOMS_PLURIEL[t]}<b>${somme[t]}</b></div>`).join("") +
+    (total ? "" : '<div class="l" style="color:#b9b4a8">aucune mention</div>');
+  b.hidden = false;
+  const bloc = $("#frise-bloc").getBoundingClientRect();
+  let x = e.clientX - bloc.left + 14;
+  if (x + b.offsetWidth > bloc.width - 4) x = e.clientX - bloc.left - b.offsetWidth - 14;
+  b.style.left = x + "px";
+  b.style.top = (e.clientY - bloc.top - b.offsetHeight - 10) + "px";
+}
+
+/* ---------- cartes de résultats ---------- */
+const surligneRecherche = () => ({q: derniers.titres.join("|"), r: derniers.realisateur || ""});
+
+// un bloc par revue, toujours dans le même ordre, ses meilleurs numéros d'abord
+function dessinerBlocs() {
+  const r = derniers, avec = bornes.revues.filter(x => r.docs.some(d => d.revue === x.code));
+  const l = choisies(), sans = bornes.revues.filter(x => !r.revues[x.code].numeros && (!l.length || l.includes(x.code)));
+  $("#resultats").innerHTML = "";
+  avec.forEach(x => {
+    const docs = r.docs.filter(d => d.revue === x.code), nb = r.revues[x.code], annees = docs.map(d => d.annee).filter(Boolean);
+    const bloc = document.createElement("section");
+    bloc.className = "bloc-revue " + x.code; bloc.id = "bloc-" + x.code;
+    const a0 = Math.min(...annees), a1 = Math.max(...annees);
+    bloc.innerHTML = `<header><h2>${echap(x.nom)}</h2><span>${nb.numeros} numéro${nb.numeros > 1 ? "s" : ""} · ${nb.pages} page${nb.pages > 1 ? "s" : ""}${
+      annees.length ? ` · ${a0 === a1 ? a0 : `${a0} – ${a1}`}` : ""}${x.langue === "en" ? " · en anglais" : ""}</span></header><div></div>`;
+    const plus = document.createElement("button");
+    plus.className = "filtre suite";
+    let montres = 0;
+    const ajouter = n => {
+      docs.slice(montres, montres + n).forEach(d => bloc.children[1].appendChild(carte(d)));
+      montres = Math.min(docs.length, montres + n);
+      plus.hidden = montres >= docs.length;
+      const reste = Math.min(nb.numeros, docs.length) - montres;
+      plus.textContent = `Voir ${reste > PAR_LOT ? `${PAR_LOT} autres numéros (sur ${reste})` : reste > 1 ? `les ${reste} autres numéros` : "l’autre numéro"}`;
+      if (plus.hidden && nb.numeros > docs.length && !bloc.querySelector(".absentes"))
+        bloc.insertAdjacentHTML("beforeend", `<p class="absentes">Les ${docs.length} premiers numéros seulement, sur ${nb.numeros} : choisis une période ou un type de page pour voir les autres.</p>`);
+    };
+    plus.onclick = () => ajouter(PAR_LOT);
+    ajouter(avec.length > 1 ? PAR_BLOC : PAR_LOT);
+    bloc.appendChild(plus);
+    $("#resultats").appendChild(bloc);
+  });
+  if (sans.length && avec.length) $("#resultats").insertAdjacentHTML("beforeend",
+    `<p class="absentes">Rien ${etat.type || etat.de ? "avec ces filtres " : ""}dans : ${sans.map(x => echap(x.nom)).join(", ")}.</p>`);
+}
+
+function carte(d) {
+  const r = derniers, fortes = new Set(d.pages.map(p => p.page)), meilleure = d.pages[0].page;
+  const termes = [...[...r.titres, ...(r.autres_formes || [])].map(t => [t, ""]), [r.realisateur, "r"]];
+  const nom = nomNumero(d), el = document.createElement("article");
+  el.className = "carte";
+  el.innerHTML = `
+      <img class="vignette" loading="lazy" alt="Page ${meilleure}" src="${urlImage(d.id, meilleure, 0.35, surligneRecherche())}" data-page="${meilleure}">
+      <div>
+        <h2>${nom || echap(d.date[0].toUpperCase() + d.date.slice(1))}${nom && d.date ? `<span class="date">${echap(d.date)}</span>` : ""}</h2>
+        <div class="pages">${d.toutes_pages.map(p => {
+          const t = d.types_pages[p];
+          return `<span class="puce${fortes.has(p) ? " forte" : ""}" data-page="${p}" title="${NOMS[t]}">
+            <span class="pastille" style="background:${couleur(t)}"></span>p. ${p}</span>`;
+        }).join("")}</div>
+        ${d.pages.map(p => `
+          <div class="extrait" data-page="${p.page}" style="border-left-color:${couleur(p.type)}">
+            <span class="ref">p. ${p.page}</span>
+            <span class="badge type" title="${echap(AIDE[p.type])}"><span class="pastille" style="background:${couleur(p.type)}"></span>${NOMS[p.type]}</span>
+            ${p.mentions > 1 ? `<span class="badge">${p.mentions} mentions</span>` : ""}
+            ${p.realisateur ? `<span class="badge real">réalisateur cité</span>` : ""}
+            <div>${surligner(p.extrait, termes)}</div>
+          </div>`).join("")}
+      </div>`;
+  el.addEventListener("click", e => {
+    const cible = e.target.closest("[data-page]");
+    if (cible) ouvrirVue(d, +cible.dataset.page, surligneRecherche());
+  });
+  return el;
+}
+
+async function accueil() {
+  derniers = null;
+  $("#resultats").innerHTML = ""; $("#resume").innerHTML = ""; $("#ecoute").innerHTML = "";
+  $("#filtres").hidden = true; $("#frise-bloc").hidden = true;
+  const s = bornes || await chargerBornes();
+  $("#choix-revues").hidden = true;      // sur l'accueil, les cartes des revues servent de boutons
+  const l = choisies();
+  const ex = [["Mulholland Drive", "Lynch"], ["In the Mood for Love", "Wong Kar-wai"],
+              ["À bout de souffle", "Godard"], ["Le Voyage de Chihiro", "Miyazaki"]];
+  $("#resultats").innerHTML = `
+    <div class="accueil">
+      <div class="chiffres">${s.docs.toLocaleString("fr")} numéros · ${s.pages.toLocaleString("fr")} pages</div>
+      <div class="accueil-revues" role="group" aria-label="Choisir les revues">${s.revues.map(r =>
+        `<button type="button" class="${r.code}" aria-pressed="${l.includes(r.code)}" data-revue="${r.code}">${echap(r.nom)}
+          <small>${r.docs} numéro${r.docs > 1 ? "s" : ""} · ${!r.annee_min ? "sans date" : r.annee_min === r.annee_max ? r.annee_min : `${r.annee_min} – ${r.annee_max}`}${r.langue === "en" ? " · en anglais" : ""}</small></button>`).join("")}</div>
+      ${l.length ? `Recherche seulement dans : <strong>${l.map(c => echap(revue(c).nom)).join(", ")}</strong>. <button class="lien-real" data-revue="">Chercher partout</button>`
+        : "Tape un titre de film : la recherche se fait dans toutes les revues. Clique sur une ou plusieurs revues pour ne chercher que dedans."}<br>
+      Ajoute le réalisateur pour faire remonter les vraies critiques.
+      <div class="exemples">${ex.map(([f, r]) =>
+        `<span class="puce" data-f="${echap(f)}" data-r="${echap(r)}">${echap(f)}</span>`).join("")}</div>
+      <p style="margin-top:22px"><button class="filtre plein" id="vers-lecture">Ta lecture du jour →</button></p>
+    </div>`;
+  $("#resultats").querySelectorAll("[data-f]").forEach(b =>
+    b.onclick = () => lancer({film: b.dataset.f, real: b.dataset.r}));
+  $("#vers-lecture").onclick = () => { rangJour = 0; afficherLectures(); };
+}
+
+async function chargerBornes() {
+  bornes = await fetch("/api/stats").then(x => x.json());
+  return bornes;
+}
+
+/* ---------- visionneuse ---------- */
+function ouvrirVue(doc, page, surligne = {}, film = "") {   // film : celui qu'on lit, s'il est connu
+  vue = {doc, page, surligne, film};
+  fermerGarde(); fermerLu();
+  if (!donneesFilms) chargerFilms().then(() => dessinerGarde());   // pour savoir si la page est déjà gardée
+  $("#vue").classList.add("ouverte");
+  document.body.style.overflow = "hidden";
+  afficherPage();
+}
+
+function afficherPage() {
+  const {doc, page} = vue, m = doc.toutes_pages;
+  const img = $("#grande");
+  $("#chargement").style.display = "block";
+  img.style.opacity = .3;
+  img.onload = () => { $("#chargement").style.display = "none"; img.style.opacity = 1; };
+  img.src = urlImage(doc.id, page, 2, vue.surligne);
+  img.alt = `${doc.titre}, page ${page}`;
+  $("#vue-titre").innerHTML = `${etiquette(doc)} ${[nomNumero(doc), echap(doc.date || "")].filter(Boolean).join(" · ")}`;
+  const t = doc.types_pages[page];
+  $("#vue-page").textContent = `page ${page} / ${doc.nb_pages}` + (t ? ` · ${NOMS[t].toLowerCase()}` : "");
+  $("#vue-pdf").href = `/pdf/${doc.id}#page=${page}`;
+  $("#p-prec").disabled = page <= 1;
+  $("#p-suiv").disabled = page >= doc.nb_pages;
+  $("#m-prec").disabled = !m.some(p => p < page);
+  $("#m-suiv").disabled = !m.some(p => p > page);
+  $("#m-prec").hidden = $("#m-suiv").hidden = !m.length;
+  dessinerGarde();
+  if (page < doc.nb_pages) new Image().src = urlImage(doc.id, page + 1, 2, vue.surligne);
+}
+
+function aller(page) {
+  if (!vue || page < 1 || page > vue.doc.nb_pages) return;
+  vue.page = page; $("#grande").classList.remove("zoom"); afficherPage();
+  $(".vue-corps").scrollTop = 0;
+}
+function fermerVue() {
+  if (vue && location.search.startsWith("?lire=")) history.replaceState(null, "", "/");
+  vue = null; $("#vue").classList.remove("ouverte"); document.body.style.overflow = "";
+}
+
+$("#p-prec").onclick = () => aller(vue.page - 1);
+$("#p-suiv").onclick = () => aller(vue.page + 1);
+$("#m-prec").onclick = () => aller(Math.max(...vue.doc.toutes_pages.filter(p => p < vue.page)));
+$("#m-suiv").onclick = () => aller(Math.min(...vue.doc.toutes_pages.filter(p => p > vue.page)));
+$("#fermer").onclick = fermerVue;
+$("#grande").onclick = () => $("#grande").classList.toggle("zoom");
+$("#vue").addEventListener("click", e => { if (e.target.classList.contains("vue-corps")) fermerVue(); });
+document.addEventListener("keydown", e => {
+  if (!vue) return;
+  if (e.target.closest?.("#lu")) {
+    if (e.key === "Escape") { fermerLu(); $("#vue-lu").focus(); }
+    return;
+  }
+  if (e.target.closest?.("#garde")) {     // on écrit : les flèches ne tournent pas les pages
+    if (e.key === "Escape") { fermerGarde(); $("#garder").focus(); }
+    return;
+  }
+  if (e.key === "Escape") fermerVue();
+  else if (e.key === "ArrowLeft") aller(vue.page - 1);
+  else if (e.key === "ArrowRight") aller(vue.page + 1);
+});
+
+/* ---------- garder une page dans le coffre ---------- */
+const cleTitre = t => plat(t).join("").replace(/[^a-z0-9]+/g, " ").trim();
+const nomFilm = f => f.annee && !f.titre.endsWith(`(${f.annee})`) ? `${f.titre} (${f.annee})` : f.titre;
+const refPage = () => vue.doc.ref + "/" + vue.page;
+
+// les films du coffre correspondant au texte tapé (plusieurs si on ne peut pas trancher)
+function filmsPossibles(texte, real = "") {
+  const tous = donneesFilms?.films || [], k = cleTitre(texte), r = cleTitre(real);
+  if (!k) return [];
+  let l = tous.filter(f => cleTitre(nomFilm(f)) === k);
+  if (!l.length) l = tous.filter(f => f.titres.some(t => cleTitre(t) === k));
+  if (r) l = l.filter(f => !f.r || cleTitre(f.realisateur).includes(r) || r.includes(cleTitre(f.r)));
+  const vus = l.filter(f => f.etat === "vu");
+  return vus.length === 1 && l.every(f => f.annee === vus[0].annee) ? vus : l;
+}
+function filmDuCoffre(texte, real) {
+  const l = filmsPossibles(texte, real);
+  return l.length === 1 ? l[0] : null;
+}
+
+const filmVue = () => donneesFilms?.films.find(x => x.id === vue.film) ||
+  (onglet === "recherche" && filmDuCoffre(etat.film, etat.real)) || null;
+
+function fermerGarde() {
+  $("#garde").hidden = true;
+  $("#garder").setAttribute("aria-expanded", "false");
+  $("#garde-film").value = $("#garde-mot").value = "";
+}
+
+// état du bouton et phrase « où ça va aller » ; message : ce qui vient de se passer
+function dessinerGarde(message = "") {
+  if (!vue) return;
+  const ouvert = !$("#garde").hidden, texte = $("#garde-film").value;
+  const f = ouvert ? filmDuCoffre(texte) : filmVue();
+  const gardee = !!f?.gardees.includes(refPage());
+  $("#garder").textContent = gardee ? "★ Page gardée" : "☆ Garder cette page";
+  if (!ouvert) return;
+  const hesite = f ? [] : filmsPossibles(texte);
+  $("#garde-ok").disabled = gardee || !cleTitre(texte) || hesite.length > 1;
+  $("#garde-ou").innerHTML = message || (!cleTitre(texte) ? "Choisis le film dans la liste, ou tape son titre."
+    : gardee ? `Déjà gardée pour ce film. Pour changer ton mot, ouvre ${f.etat === "vu" ? "la fiche" : "« À lire après le film »"} dans Obsidian.`
+    : f?.etat === "vu" ? `Ira dans ta fiche « ${echap(f.fiche)} ».`
+    : f ? "Pas encore vu : ira dans « À lire après le film », puis dans la fiche une fois le film vu."
+    : hesite.length > 1 ? `Plusieurs films portent ce titre : ${hesite.map(x =>
+        `<button type="button" data-film="${echap(nomFilm(x))}">${echap(nomFilm(x))}</button>`).join(" ")}`
+    : "Ce film n’est pas dans ton coffre : ira dans « À lire après le film ».");
+}
+
+$("#garder").onclick = async () => {
+  fermerLu();
+  if (!$("#garde").hidden) { fermerGarde(); return dessinerGarde(); }
+  const v = vue;
+  $("#garde").hidden = false;
+  $("#garder").setAttribute("aria-expanded", "true");
+  if (!donneesFilms) { $("#garde-ou").textContent = "Lecture de tes films…"; $("#garde-ok").disabled = true; await chargerFilms(); }
+  if (vue !== v || $("#garde").hidden) return;
+  $("#garde-films").innerHTML = (donneesFilms?.films || []).map(f => `<option value="${echap(nomFilm(f))}">`).join("");
+  const f = filmVue();
+  if (!$("#garde-film").value) $("#garde-film").value = f ? nomFilm(f) : onglet === "recherche" ? etat.film : "";
+  dessinerGarde();
+  $($("#garde-film").value ? "#garde-mot" : "#garde-film").focus();
+};
+$("#garde-film").oninput = () => dessinerGarde();
+$("#garde-ou").addEventListener("click", e => {
+  const b = e.target.closest("[data-film]"); if (!b) return;
+  $("#garde-film").value = b.dataset.film;
+  dessinerGarde();
+  $("#garde-mot").focus();
+});
+
+const envoyer = async (chemin, corps) => {
+  try {
+    const rep = await fetch(chemin, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(corps)});
+    if (!rep.ok) throw new Error(rep.status);
+    return await rep.json();
+  } catch {
+    return {erreur: "Rien n’a été enregistré. Arrête le site puis relance-le avec le raccourci du bureau."};
+  }
+};
+
+$("#garde").onsubmit = async e => {
+  e.preventDefault();
+  if ($("#garde-ok").disabled) return;
+  const v = vue, ici = refPage(), texte = $("#garde-film").value.trim(), f = filmDuCoffre(texte);
+  const cible = {id: f?.id || "", titre: texte};
+  $("#garde-ok").disabled = true;
+  const r = await envoyer("/api/garder", {...cible, ref: ici.split("/")[0], page: v.page, mot: $("#garde-mot").value});
+  if (!r.erreur) {
+    if (f && !f.gardees.includes(ici)) f.gardees.push(ici);
+    if (f) v.film = f.id;
+    $("#garde-mot").value = "";
+  }
+  if (vue !== v || refPage() !== ici) return dessinerGarde();
+  const ou = r.fiche ? `ta fiche « ${echap(r.fiche)} »` : "« À lire après le film »";
+  dessinerGarde(r.erreur ? echap(r.erreur) : r.deja ? `Cette page était déjà dans ${ou}.`
+    : `Ajoutée dans ${ou}. <button type="button" id="garde-annuler">Annuler</button>`);
+  if (!r.erreur) $("#garde-ok").disabled = true;
+  if ($("#garde-annuler")) $("#garde-annuler").onclick = async () => {
+    const a = await envoyer("/api/annuler", {...cible, ligne: r.ligne});
+    if (!a.erreur && f) f.gardees = f.gardees.filter(x => x !== ici);
+    if (vue) dessinerGarde(a.erreur ? echap(a.erreur) : "Annulé : la ligne a été enlevée.");
+  };
+};
+
+// lien d'une fiche : /?lire=39&page=22
+async function ouvrirLien(ref, page) {
+  const d = await fetch("/api/doc?" + new URLSearchParams({ref})).then(x => x.json()).catch(() => ({}));
+  if (!d.id) { $("#resume").textContent = "Ce numéro n’est pas dans les archives."; return; }
+  if (!donneesFilms) await chargerFilms();
+  const p = Math.min(Math.max(1, page || 1), d.nb_pages);
+  const f = donneesFilms?.films.find(x => x.gardees.includes(`${ref}/${p}`));
+  ouvrirVue({...d, toutes_pages: [], types_pages: {}}, p, f ? {q: f.titres.join("|"), r: f.r} : {}, f?.id);
+}
+
+/* ---------- mes films ---------- */
+let donneesFilms = null, minuterie = null;
+let vueFilms = {etat: "vu", tri: "ordre", texte: "", articles: false, n: 60};
+const TRIS_FILMS = {
+  vu: {ordre: "Derniers vus", note: "Mieux notés", articles: "Les plus commentés", titre: "Par titre"},
+  avoir: {ordre: "Ordre de ma liste", articles: "Les plus commentés", annee: "Par année", titre: "Par titre"},
+};
+
+async function afficherFilms(etatFilm = "vu", pousser = true, retour = null) {
+  montrerOnglet("films");
+  if (etatFilm !== vueFilms.etat) vueFilms = {...vueFilms, etat: etatFilm, tri: "ordre", n: 60};
+  if (retour?.n) vueFilms.n = retour.n;
+  if (pousser) history.pushState(null, "", "?films=" + etatFilm);
+  $("#film").value = ""; $("#real").value = "";
+  const dejaLa = !!donneesFilms;
+  if (dejaLa) { dessinerFilms(); if (retour?.y) scrollTo(0, retour.y); }
+  else $("#films-resume").textContent = "Chargement…";
+  await chargerFilms();
+  if (retour?.y && !dejaLa && onglet === "films") scrollTo(0, retour.y);
+}
+
+async function chargerFilms() {
+  clearTimeout(minuterie);
+  try {
+    const rep = await fetch("/api/films");
+    if (!rep.ok) throw new Error(rep.status);
+    donneesFilms = await rep.json();
+    donneesFilms.films.forEach(f => f.gardees ??= []);   // site lancé avant la mise à jour
+  } catch {
+    $("#films-resume").textContent = "Impossible de lire tes films. Arrête le site puis relance-le avec le raccourci du bureau.";
+    return;
+  }
+  if (!donneesEcoutes) await chargerEcoutes().catch(() => {});
+  if (onglet !== "films") return;
+  dessinerFilms();
+  if (donneesFilms.en_cours) minuterie = setTimeout(chargerFilms, 4000);   // pages en préparation
+}
+
+function filmsChoisis() {
+  const t = plat(vueFilms.texte.trim()).join("");
+  const l = donneesFilms.films.filter(f => f.etat === vueFilms.etat && (!vueFilms.articles || f.articles) &&
+    (!t || plat([f.realisateur, ...f.titres].join(" | ")).join("").includes(t)));
+  const sansArticle = s => plat(s).join("").replace(/^(les? |la |l['’]|the |une? )/, "");
+  const ordre = {
+    ordre: vueFilms.etat === "vu" ? (a, b) => (b.vu_le || "").localeCompare(a.vu_le || "") : () => 0,
+    note: (a, b) => (+b.note || 0) - (+a.note || 0) || (b.vu_le || "").localeCompare(a.vu_le || ""),
+    articles: (a, b) => (b.articles || 0) - (a.articles || 0),
+    annee: (a, b) => (a.annee || 0) - (b.annee || 0),
+    titre: (a, b) => sansArticle(a.titre).localeCompare(sansArticle(b.titre), "fr"),
+  }[vueFilms.tri];
+  return l.sort(ordre);
+}
+
+function dessinerFilms() {
+  const tous = donneesFilms.films, deType = tous.filter(f => f.etat === vueFilms.etat);
+  const avec = deType.filter(f => f.articles).length;
+  $("#films-resume").innerHTML = `Les revues ont écrit sur <strong>${avec}</strong> de tes <strong>${deType.length}</strong> films ` +
+    `${vueFilms.etat === "vu" ? "vus" : "à voir"}. Clique sur un numéro pour lire la page, ou sur un titre pour tout voir. ` +
+    `En jaune : un article paru à la sortie du film.` +
+    (donneesFilms.en_cours ? ` <em>Préparation des pages : encore ${donneesFilms.en_cours} films…</em>` : "");
+  $("#films-filtres").innerHTML = ["vu", "avoir"].map(e =>
+    `<button class="filtre${vueFilms.etat === e ? " actif" : ""}" aria-pressed="${vueFilms.etat === e}" data-etat="${e}">${e === "vu" ? "Vus" : "À voir"}
+      <span class="nb">${tous.filter(f => f.etat === e).length}</span></button>`).join("") +
+    `<button class="filtre${vueFilms.articles ? " actif" : ""}" aria-pressed="${vueFilms.articles}" data-articles>Avec un article <span class="nb">${avec}</span></button>`;
+  $("#films-tri").innerHTML = Object.entries(TRIS_FILMS[vueFilms.etat]).map(([k, v]) =>
+    `<option value="${k}"${vueFilms.tri === k ? " selected" : ""}>${v}</option>`).join("");
+  dessinerListeFilms();
+}
+
+const gardee = (f, x) => f.gardees.some(g => {
+  const [n, p] = g.split("/");
+  return n === x.ref && +p >= x.page && +p <= x.fin;
+});
+
+const lue = (f, x) => (f.notees || []).some(n => n.lu_le && n.ref === x.ref && n.page >= x.page && n.page <= x.fin);
+
+function ligneFilm(f) {
+    const i = donneesFilms.films.indexOf(f), p = f.pages;
+    const bouton = (x, k) => `<button class="lecture${x.epoque ? " epoque" : ""}" data-film="${i}" data-lecture="${k}" title="${NOMS[x.type]}">
+          <span class="pastille" style="background:${couleur(x.type)}"></span>${lieuSeul(x)}${
+          lue(f, x) ? ' <span title="Déjà lu">✓ lu</span>' : gardee(f, x) ? ' <span title="Page gardée">★</span>' : ""}</button>`;
+    const lectures = !p ? '<div class="lectures"><span class="rien">Pages en préparation…</span></div>'
+      : p.length ? f.revues.filter(r => r.articles).map(r => {
+          const l = p.map((x, k) => [x, k]).filter(([x]) => x.revue === r.code), reste = r.articles - l.length;
+          return `<div class="lectures-revue">${etiquette({revue: r.code})}${l.map(([x, k]) => bouton(x, k)).join("")}${
+            reste > 0 ? `<span class="rien">et ${reste} autre${reste > 1 ? "s" : ""}</span>` : ""}</div>`;
+        }).join("")
+      : `<div class="lectures"><span class="rien">${f.numeros ? `Seulement cité en passant (${f.numeros} numéro${f.numeros > 1 ? "s" : ""})` : "Rien trouvé dans les revues"}</span></div>`;
+    // Bégaudeau d'abord, puis le français ; quatre au plus, le reste est dans la recherche
+    const rang = x => (x.chaine === "begaudeau" ? 0 : x.langue === "fr" ? 1 : 2), l = ecoutesDe(f).sort((a, b) => rang(a) - rang(b) || b.duree - a.duree);
+    const qui = x => x.chaine === "begaudeau" ? `Bégaudeau, ${x.emission}` : `${x.emission}${x.avec && x.avec.length < 45 ? ", " + x.avec.replace(/^with /, "avec ") : ""}${x.langue === "en" ? " (anglais)" : ""}`;
+    const ecoute = l.length ? `<div class="lectures-revue"><span class="revue ecoute">À écouter</span>${l.slice(0, 4).map(x =>
+      `<a class="lecture" href="${echap(x.url)}" target="_blank" rel="noopener">▶ ${echap(qui(x).replace(/'/g, "’"))} · ${duree(x.duree)}${x.debut ? ` · à partir de ${duree(x.debut)}` : ""}</a>`).join("")}${
+      l.length > 4 ? `<span class="rien">et ${l.length - 4} autre${l.length > 5 ? "s" : ""}</span>` : ""}</div>` : "";
+    return `<article class="ligne-film"><div class="haut">
+        <button class="titre" data-film="${i}">${echap(f.titre.replace(/'/g, "’"))}</button>
+        <span class="infos">${[f.autre && echap(f.autre), onglet !== "reals" && f.realisateur.split(", ").filter(Boolean).map(n =>
+          `<button class="lien-real" data-real="${echap(n)}">${echap(n)}</button>`).join(", "), f.annee].filter(Boolean).join(" · ")}</span>
+        ${f.etat === "vu" ? `<span class="etat vu">✓ vu${f.note ? ` · ${echap(f.note.replace(".", ","))}/5` : ""}</span>` : ""}
+      </div>${lectures}${ecoute}</article>`;
+}
+
+function dessinerListeFilms() {
+  const l = filmsChoisis();
+  $("#films-liste").innerHTML = l.slice(0, vueFilms.n).map(ligneFilm).join("") || `<p style="color:var(--gris)">${donneesFilms.films.length ? "Aucun film ne correspond." : "Pas encore de films ici. Pour ajouter les tiens (depuis Letterboxd ou à la main), suis « Ajouter tes films » dans le fichier README.md."}</p>`;
+  $("#films-plus").hidden = l.length <= vueFilms.n;
+}
+
+$("#films-filtres").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const sel = b.dataset.etat ? `[data-etat="${b.dataset.etat}"]` : "[data-articles]";
+  if (b.dataset.etat) {
+    vueFilms = {...vueFilms, etat: b.dataset.etat, n: 60,
+                tri: vueFilms.tri in TRIS_FILMS[b.dataset.etat] ? vueFilms.tri : "ordre"};
+    history.replaceState(null, "", "?films=" + vueFilms.etat);
+  } else vueFilms.articles = !vueFilms.articles;
+  dessinerFilms();
+  $("#films-filtres " + sel).focus({preventScroll: true});
+});
+$("#films-tri").onchange = e => { vueFilms.tri = e.target.value; vueFilms.n = 60; dessinerListeFilms(); };
+$("#films-texte").oninput = e => { vueFilms.texte = e.target.value; vueFilms.n = 60; if (donneesFilms) dessinerListeFilms(); };
+$("#films-plus").onclick = () => { vueFilms.n += 60; dessinerListeFilms(); };
+function clicFilm(e) {
+  const b = e.target.closest("[data-film]"); if (!b) return;
+  const f = donneesFilms.films[b.dataset.film];
+  if (b.dataset.lecture !== undefined) {
+    const x = f.pages[b.dataset.lecture];
+    ouvrirVue({id: x.doc, ...x}, x.page, {q: f.titres.join("|"), r: f.r}, f.id);
+  } else {
+    noterPosition();
+    scrollTo(0, 0);
+    lancer({film: f.titre, real: f.r});
+  }
+}
+$("#films-liste").addEventListener("click", clicFilm);
+// pour revenir au même endroit avec « Précédent »
+const noterPosition = () => history.replaceState({y: scrollY, n: onglet === "films" ? vueFilms.n : nbReals}, "", location.search || "/");
+
+/* ---------- à lire ---------- */
+let lecturesDuJour = null, rangJour = 0, luesOuvertes = false;
+
+async function chargerLectures() {
+  try {
+    const rep = await fetch("/api/lectures"); if (!rep.ok) throw rep.status;
+    lecturesDuJour = await rep.json();
+    return true;
+  } catch {
+    $("#lire-resume").textContent = "Impossible de lire tes lectures. Arrête le site puis relance-le avec le raccourci du bureau.";
+    return false;
+  }
+}
+async function afficherLectures(pousser = true, retour = null) {
+  montrerOnglet("alire");
+  if (pousser) history.pushState(null, "", "?alire=1");
+  $("#film").value = $("#real").value = "";
+  $("#lire-message").hidden = true;
+  if (!lecturesDuJour) $("#lire-resume").textContent = "Chargement…";
+  else dessinerLectures();
+  if (await chargerLectures() && onglet === "alire") { dessinerLectures(); if (retour?.y) scrollTo(0, retour.y); }
+}
+
+const lieuLecture = x => `${etiquette(x)} ${lieuSeul(x)}`;
+const dateFr = d => d ? new Date(d + "T12:00").toLocaleDateString("fr", {day: "numeric", month: "long", year: "numeric"}) : "";
+const titreFr = f => echap(f.titre.replace(/'/g, "’"));
+
+function dessinerLectures() {
+  const d = lecturesDuJour, l = d.propositions, x = l.length ? l[rangJour % l.length] : null;
+  $("#lire-resume").innerHTML = x ? `${l.length} de tes films vus ont encore un article à lire. Seulement des films que tu as vus : pas de spoilers.`
+    : d.en_cours ? "Je prépare les articles de tes films, reviens dans une minute." : "Plus rien à proposer pour l’instant.";
+  $("#jour").innerHTML = !x ? "" : `
+    <button class="apercu" data-lire title="Lire la page" aria-label="Lire la page"><img alt="" src="${urlImage(x.doc, x.page, 0.35, {q: x.film.titres.join("|"), r: x.film.r})}"></button>
+    <div>
+      <p class="sur">${rangJour % l.length ? "Une autre lecture" : "La lecture du jour"}</p>
+      <h2>${titreFr(x.film)}</h2>
+      <p class="sur">${[x.film.realisateur.split(", ").filter(Boolean).map(n => `<button class="lien-real" data-real="${echap(n)}">${echap(n)}</button>`).join(", "), x.film.annee,
+        x.film.vu_le && `vu le ${dateFr(x.film.vu_le)}`, x.film.note && `${echap(x.film.note.replace(".", ","))}/5`].filter(Boolean).join(" · ")}</p>
+      <p class="ou"><span class="pastille" style="background:${couleur(x.type)}"></span> <strong>${lieuLecture(x)}</strong><br>
+        <span class="sur">${x.epoque ? "Article paru à la sortie du film" : x.type === "entretien" ? "Entretien où le film est évoqué" : "Article qui parle du film"}${x.langue === "en" ? " · en anglais" : ""}</span></p>
+      <div class="boutons"><button class="filtre plein" data-lire>Lire</button>
+        ${l.length > 1 ? '<button class="filtre" data-autre>Une autre</button>' : ""}
+        <button class="filtre" data-ecarter>Pas intéressant</button></div>
+      <form class="lu-form" data-lu="propositions:${rangJour % l.length}"><input maxlength="2000" placeholder="Un mot à toi (facultatif)" aria-label="Un mot à toi, facultatif">
+        <button class="filtre">✓ C’est lu</button></form>
+    </div>`;
+  const ligne = (y, type, i) => `<button class="papier" data-ouvrir="${type}:${i}"><span class="haut"><strong>${titreFr(y.film)}</strong>
+      <span class="films">${lieuLecture(y)}</span>${y.lu_le ? `<span class="films">lu le ${dateFr(y.lu_le)}</span>` : ""}</span>
+      ${y.mot ? `<span class="mot">${echap(y.mot)}</span>` : ""}</button>`;
+  const total = d.attente.reduce((s, y) => s + y.nb, 0);
+  $("#lire-listes").innerHTML = `<h3>Ta pile <small>${d.pile.length}</small></h3>` +
+    (d.pile.map((y, i) => ligne(y, "pile", i)).join("") || '<p class="note">Vide. Quand une page te plaît, clique sur « ☆ Garder cette page » : elle t’attendra ici.</p>') +
+    (total ? `<h3>Après le film <small>${total}</small></h3><p class="note">Des pages gardées pour des films pas encore vus. Elles passeront dans ta pile une fois le film vu : ${
+      d.attente.map(y => `<strong>${echap(y.titre)}</strong> (${y.nb} page${y.nb > 1 ? "s" : ""})`).join(", ")}.</p>` : "") +
+    (d.lues.length ? `<h3>Déjà lues <small>${d.lues.length}</small></h3>` + d.lues.slice(0, luesOuvertes ? 1e4 : 5).map((y, i) => ligne(y, "lues", i)).join("") +
+      (d.lues.length > 5 && !luesOuvertes ? `<button class="filtre" data-toutes>Voir les ${d.lues.length - 5} autres</button>` : "") : "") +
+    (d.ecartes ? `<p class="note" style="margin-top:22px">${d.ecartes} lecture${d.ecartes > 1 ? "s" : ""} écartée${d.ecartes > 1 ? "s" : ""}. <button class="lien-real" data-vider>Les remettre</button></p>` : "");
+}
+
+function ouvrirLecture(x) {
+  ouvrirVue({id: x.doc, ref: x.ref, revue: x.revue, numero: x.numero, titre: x.titre, date: x.date, nb_pages: x.nb_pages, toutes_pages: x.toutes_pages, types_pages: x.types_pages},
+    x.page, {q: x.film.titres.join("|"), r: x.film.r}, x.film.id);
+  if (!x.lu_le) { vue.lecture = x; $("#vue-lu").hidden = false; }
+}
+
+// après chaque action : phrase + « Annuler »
+function direLecture(texte, annuler) {
+  const m = $("#lire-message");
+  m.hidden = false; m.innerHTML = texte + (annuler ? " <button type=\"button\">Annuler</button>" : "");
+  if (annuler) m.querySelector("button").onclick = async () => {
+    const r = await annuler();
+    await chargerLectures(); if (onglet === "alire") dessinerLectures();
+    direLecture(r.erreur ? echap(r.erreur) : "Annulé.");
+    chargerFilms();
+  };
+}
+async function noterLu(x, mot) {
+  const r = await envoyer("/api/lu", {id: x.film.id, ref: x.ref, page: x.page, mot});
+  if (r.erreur) return r;
+  await chargerLectures(); dessinerLectures();
+  direLecture(`Noté dans ta fiche « ${echap(r.fiche)} ».`, () => envoyer("/api/lu/annuler", {jeton: r.jeton}));
+  chargerFilms();
+  return r;
+}
+
+$("#vue-alire").addEventListener("click", async e => {
+  const d = lecturesDuJour; if (!d) return;
+  const x = d.propositions.length ? d.propositions[rangJour % d.propositions.length] : null;
+  const ici = s => e.target.closest(s);
+  if (ici("[data-lire]")) ouvrirLecture(x);
+  else if (ici("[data-autre]")) { rangJour++; $("#lire-message").hidden = true; dessinerLectures(); $("#jour [data-autre]").focus({preventScroll: true}); }
+  else if (ici("[data-toutes]")) { luesOuvertes = true; dessinerLectures(); }
+  else if (ici("[data-ouvrir]")) { const [t, i] = ici("[data-ouvrir]").dataset.ouvrir.split(":"); ouvrirLecture(d[t][i]); }
+  else if (ici("[data-ecarter]")) {
+    const cible = {id: x.film.id, ref: x.ref, page: x.page}, r = await envoyer("/api/ecarter", cible);
+    if (r.erreur) return direLecture(echap(r.erreur));
+    await chargerLectures(); dessinerLectures();
+    direLecture(`Cet article sur « ${titreFr(x.film)} » ne sera plus proposé.`, () => envoyer("/api/ecarter", {...cible, remettre: true}));
+  } else if (ici("[data-vider]")) {
+    const r = await envoyer("/api/ecarter/vider", {});
+    await chargerLectures(); dessinerLectures();
+    direLecture(r.erreur ? echap(r.erreur) : "Les lectures écartées sont de nouveau proposées.");
+  }
+});
+$("#vue-alire").addEventListener("submit", async e => {
+  e.preventDefault();
+  const form = e.target, b = form.querySelector("button"), [t, i] = form.dataset.lu.split(":");
+  if (b.disabled) return;
+  b.disabled = true;
+  const r = await noterLu(lecturesDuJour[t][i], form.querySelector("input").value);
+  if (r.erreur) { b.disabled = false; direLecture(echap(r.erreur)); }
+  scrollTo(0, 0);
+});
+
+// dans la visionneuse
+function fermerLu() {
+  $("#lu").hidden = true; $("#vue-lu").hidden = !vue?.lecture; $("#vue-lu").setAttribute("aria-expanded", "false");
+  $("#lu-mot").value = ""; $("#lu-ou").textContent = "";
+}
+$("#vue-lu").onclick = () => {
+  if (!$("#lu").hidden) return fermerLu();
+  fermerGarde(); dessinerGarde();
+  $("#lu").hidden = false; $("#vue-lu").setAttribute("aria-expanded", "true");
+  $("#lu-ou").textContent = `Ira dans ta fiche « ${vue.lecture.film.fiche} ».`;
+  $("#lu-mot").focus();
+};
+$("#lu").onsubmit = async e => {
+  e.preventDefault();
+  const b = $("#lu button"), v = vue; if (b.disabled) return;
+  b.disabled = true;
+  const r = await noterLu(v.lecture, $("#lu-mot").value);
+  b.disabled = false;
+  if (vue !== v) return;
+  if (r.erreur) $("#lu-ou").textContent = r.erreur;
+  else { fermerVue(); scrollTo(0, 0); }
+};
+
+/* ---------- cinéastes ---------- */
+let reals = null, fiche = null, periode = {de: "", a: ""}, nbReals = 60, tousArticles = false, demandeReal = 0;
+
+document.addEventListener("click", e => {      // un nom de cinéaste, n'importe où
+  const b = e.target.closest("[data-real]"); if (!b) return;
+  e.stopPropagation();
+  noterPosition(); scrollTo(0, 0);
+  afficherReal(b.dataset.real);
+}, true);
+
+async function chargerReals() {
+  try { reals = await fetch("/api/realisateurs").then(x => { if (!x.ok) throw x; return x.json(); }); }
+  catch { if (onglet === "reals") $("#real-resume").textContent = "Impossible de lire les cinéastes. Arrête le site puis relance-le avec le raccourci du bureau."; }
+}
+
+async function afficherReals(pousser = true, retour = null) {
+  demandeReal++; fiche = null;
+  montrerOnglet("reals");
+  if (pousser) history.pushState(null, "", "?real=");
+  $("#real-fiche").hidden = true; $("#real-liste").hidden = false;
+  $("#real-nom").value = ""; $("#film").value = $("#real").value = "";
+  nbReals = retour?.n || 60;
+  const dejaLa = !!reals;
+  if (dejaLa) { dessinerReals(); if (retour?.y) scrollTo(0, retour.y); }
+  else $("#real-resume").textContent = "Chargement…";
+  await chargerReals();
+  if (onglet !== "reals" || fiche || !reals) return;
+  dessinerReals();
+  if (retour?.y && !dejaLa) scrollTo(0, retour.y);
+}
+
+const virgule = n => String(n).replace(".", ",");
+function dessinerReals() {
+  const t = plat($("#real-nom").value.trim()).join("");
+  const l = reals.filter(x => t ? plat(x.nom).join("").includes(t) : x.vus || x.avoir);
+  $("#real-resume").textContent = t
+    ? (l.length ? "" : "Pas dans ton coffre ni dans les tops. Valide pour le chercher quand même dans les archives (nom complet de préférence).")
+    : `${l.length} cinéastes dans ton coffre, ceux que tu as le plus vus d’abord. Clique sur un nom, ou tape n’importe quel cinéaste.`;
+  $("#real-grille").innerHTML = l.slice(0, nbReals).map(x => `<button type="button" data-real="${echap(x.nom)}">${echap(x.nom)}<small>${
+    [x.vus && `${x.vus} vu${x.vus > 1 ? "s" : ""}${x.note ? ` · ${virgule(x.note)}/5` : ""}`, x.avoir && `${x.avoir} à voir`,
+     !x.vus && !x.avoir && `${x.tops} fois dans les tops`].filter(Boolean).join(" · ")}</small></button>`).join("");
+  $("#real-plus").hidden = l.length <= nbReals;
+}
+$("#real-plus").onclick = () => { nbReals += 120; dessinerReals(); };
+$("#real-nom").oninput = () => { if (reals && !$("#real-liste").hidden) { nbReals = 60; dessinerReals(); } };
+$("#real-form").onsubmit = e => {
+  e.preventDefault();
+  const nom = $("#real-nom").value.trim();
+  if (nom) { noterPosition(); afficherReal(nom); } else afficherReals();
+};
+
+async function afficherReal(nom, pousser = true, retour = null) {
+  const moi = ++demandeReal;
+  montrerOnglet("reals");
+  if (pousser) history.pushState(null, "", "?" + new URLSearchParams({real: nom}));
+  fiche = null; periode = {de: "", a: ""}; tousArticles = false; revuesReal = [];
+  $("#real-liste").hidden = true; $("#real-fiche").hidden = false;
+  $("#real-nom").value = ""; $("#film").value = $("#real").value = "";
+  $("#frise-bloc").hidden = true; $("#vue-recherche").insertBefore($("#frise-bloc"), $("#ecoute"));
+  $("#real-fiche").innerHTML = `<h2>${echap(nom)}</h2><p class="note">Lecture des archives… (quelques secondes pour les plus cités)</p>`;
+  let r;
+  try {
+    [r] = await Promise.all([
+      fetch("/api/realisateur?" + new URLSearchParams({nom})).then(x => { if (!x.ok) throw x; return x.json(); }),
+      donneesFilms || chargerFilms()]);
+  } catch {
+    if (moi === demandeReal) $("#real-fiche").innerHTML = '<p class="note">Impossible de lire cette page. Arrête le site puis relance-le avec le raccourci du bureau.</p>';
+    return;
+  }
+  if (moi !== demandeReal || onglet !== "reals") return;
+  const retourListe = '<button class="lien-real" data-tous>← Tous les cinéastes</button>';
+  if (r.choix) {
+    $("#real-fiche").innerHTML = `${retourListe}<h2>${echap(r.nom)}</h2><p>Plusieurs cinéastes portent ce nom. Lequel ?</p>
+      <div class="homonymes">${r.choix.map(n => `<button class="puce" data-real="${echap(n)}">${echap(n)}</button>`).join("")}</div>`;
+    return;
+  }
+  if (r.vide || !r.nb_pages) {
+    $("#real-fiche").innerHTML = `${retourListe}<h2>${echap(r.nom)}</h2><p>Aucune page des revues ne cite ce nom.
+      Essaie seulement le nom de famille, ou une autre orthographe.</p>`;
+    return;
+  }
+  fiche = r;
+  const films = r.films.map(id => donneesFilms?.films.find(f => f.id === id)).filter(Boolean);
+  fiche.mesFilms = films;
+  const vus = films.filter(f => f.etat === "vu"), notes = vus.filter(f => f.note).map(f => +f.note);
+  const a0 = r.frise[0]?.annee, a1 = r.frise.at(-1)?.annee;
+  $("#real-fiche").innerHTML = `${retourListe}
+    <h2>${echap(r.nom)}</h2>
+    <p class="note">Cité sur <strong>${r.nb_pages.toLocaleString("fr")}</strong> page${r.nb_pages > 1 ? "s" : ""} dans ${r.nb_numeros} numéro${r.nb_numeros > 1 ? "s" : ""}${a0 ? `, de ${a0} à ${a1}` : ""}.${
+      notes.length ? ` Tu as vu ${vus.length} de ses films, note moyenne ${virgule(Math.round(notes.reduce((x, y) => x + y) / notes.length * 10) / 10)}/5.` : ""}${
+      r.homonymes.length ? ` À ne pas confondre avec ${r.homonymes.map(n => `<button class="lien-real" data-real="${echap(n)}">${echap(n)}</button>`).join(", ")}.` : ""}</p>
+    <div id="real-revues" class="filtres" role="group" aria-label="Choisir les revues" style="margin-top:14px"></div>
+    <div id="real-frise"></div>
+    <section id="real-numeros"></section>
+    <section id="real-entretiens"></section>
+    ${r.ecoutes?.length ? `<section><h3>À écouter <small>${r.ecoutes.length}</small></h3>${listeEcoutes(r.ecoutes, 6)}</section>` : ""}
+    <section id="real-articles"></section>
+    ${films.length ? `<section><h3>Ses films dans ton coffre <small>${films.length}</small></h3>${films.map(ligneFilm).join("")}</section>` : ""}
+    ${r.tops.length ? `<section><h3>Dans les tops annuels <small>${r.tops.length}</small></h3><ul class="places">${r.tops.map((t, i) =>
+      `<li><button class="lien-real" data-top="${i}">${echap(t.titre.replace(/'/g, "’"))}</button>
+        <span class="films" style="color:var(--gris)">${t.rang === 1 ? "1er" : t.rang + "e"} en ${t.annee}${t.lecteurs ? " (lecteurs)" : ""}</span>
+        ${t.etat === "vu" ? '<span class="etat vu">✓ vu</span>' : t.etat === "avoir" ? '<span class="etat avoir">à voir</span>' : ""}</li>`).join("")}</ul></section>` : ""}`;
+  $("#real-frise").appendChild($("#frise-bloc"));
+  dessinerPapiers();
+  if (retour?.y) scrollTo(0, retour.y);
+}
+
+function choisirPeriode(de, a) { periode = {de, a}; dessinerPapiers(); }
+
+// boutons des revues sur la page d'un cinéaste
+let revuesReal = [];
+const deRevue = x => !revuesReal.length || revuesReal.includes(x.revue);
+function friseDe(numeros) {
+  const par = {};
+  numeros.forEach(x => { if (x.annee) Object.values(x.types_pages).forEach(t => {
+    (par[x.annee] ??= {annee: x.annee, critique: 0, entretien: 0, liste: 0, mention: 0})[t]++; }); });
+  return Object.values(par).sort((x, y) => x.annee - y.annee);
+}
+function dessinerRevuesReal() {
+  const nb = {};
+  fiche.numeros.forEach(x => nb[x.revue] = (nb[x.revue] || 0) + 1);
+  $("#real-revues").innerHTML = `<button class="filtre${revuesReal.length ? "" : " actif"}" aria-pressed="${!revuesReal.length}" data-rr="">Toutes les revues</button>` +
+    bornes.revues.filter(r => nb[r.code]).map(r => `<button class="filtre${revuesReal.includes(r.code) ? " actif" : ""}" aria-pressed="${revuesReal.includes(r.code)}" data-rr="${r.code}">
+      <span class="point ${r.code}"></span>${echap(r.court)} <span class="nb">${nb[r.code]}</span></button>`).join("");
+}
+
+function dessinerPapiers() {
+  dessinerRevuesReal();
+  dessinerFrise();
+  const {de, a} = periode, dans = x => deRevue(x) && (!de || (x.annee >= +de && x.annee <= +a));
+  const quand = de ? (de === a ? ` en ${de}` : ` de ${de} à ${a}`) : "";
+  const papier = (x, type, i) => `<button class="papier" data-papier="${type}:${i}">
+      <span class="haut"><span class="pastille" style="background:${couleur(type === "entretiens" ? "entretien" : "critique")}"></span>
+        ${etiquette(x)} <strong>${lieuSeul(x)}</strong>${x.sommaire ? '<span class="badge">annoncé au sommaire</span>' : ""}
+        ${x.films.length ? `<span class="films">${x.films.map(f => echap(f.replace(/'/g, "’"))).join(", ")}</span>` : ""}</span>
+      ${type === "articles" && x.extrait ? `<span class="citation">${surligner(x.extrait, [[fiche.famille, "r"]])}</span>` : ""}</button>`;
+  const e = fiche.entretiens.map((x, i) => [x, i]).filter(([x]) => dans(x));
+  $("#real-entretiens").innerHTML = `<h3>Entretiens${quand} <small>${e.length}</small></h3>` +
+    (e.length ? (e.some(([x]) => x.sommaire) ? '<p class="note">« Annoncé au sommaire » : le site ouvre le sommaire du numéro, la page exacte n’a pas été reconnue.</p>' : "") +
+      e.map(([x, i]) => papier(x, "entretiens", i)).join("")
+    : '<p class="note">Aucun entretien repéré. Il peut en manquer : le site les reconnaît à leur titre dans les scans.</p>');
+  const l = fiche.articles.map((x, i) => [x, i]).filter(([x]) => dans(x)), n = tousArticles ? l.length : 8;
+  $("#real-articles").innerHTML = `<h3>Grands articles${quand} <small>${l.length}, les plus fournis d’abord</small></h3>` +
+    (l.slice(0, n).map(([x, i]) => papier(x, "articles", i)).join("") || '<p class="note">Aucun long article repéré.</p>') +
+    (l.length > n ? `<button class="filtre" data-articles>Voir les ${l.length - n} autres</button>` : "");
+  const num = de ? fiche.numeros.map((x, i) => [x, i]).filter(([x]) => dans(x)) : [];
+  $("#real-numeros").innerHTML = !de ? "" : `<h3>Tous les numéros${quand} <small>${num.length}</small></h3>` + num.slice(0, 80).map(([x, i]) =>
+    `<div style="margin:6px 0">${etiquette(x)} <strong>${nomNumero(x)}</strong> <span style="color:var(--gris)">${echap(x.date)}</span>
+      ${x.toutes_pages.map(p => `<button class="puce" data-papier="numeros:${i}:${p}" title="${NOMS[x.types_pages[p]]}"><span class="pastille" style="background:${couleur(x.types_pages[p])}"></span>p. ${p}</button>`).join(" ")}</div>`).join("") +
+    (num.length > 80 ? '<p class="note">Les 80 premiers seulement : choisis une période plus courte.</p>' : "");
+}
+
+$("#real-fiche").addEventListener("click", e => {
+  if (e.target.closest("[data-tous]")) { scrollTo(0, 0); return afficherReals(); }
+  const rr = e.target.closest("[data-rr]");
+  if (rr) {
+    const c = rr.dataset.rr;
+    revuesReal = !c ? [] : revuesReal.includes(c) ? revuesReal.filter(x => x !== c) : [...revuesReal, c];
+    dessinerPapiers();
+    return $(`[data-rr="${c}"]`)?.focus({preventScroll: true});
+  }
+  if (e.target.closest("[data-film]")) return clicFilm(e);
+  if (e.target.closest("[data-articles]")) { tousArticles = true; return dessinerPapiers(); }
+  const b = e.target.closest("[data-papier]"), top = e.target.closest("[data-top]");
+  if (b) {
+    const [type, i, p] = b.dataset.papier.split(":"), x = fiche[type][i];
+    // « Garder cette page » : proposer le film dont parle surtout l'article
+    const film = x.films?.length && fiche.mesFilms.find(f => f.titre === x.films[0]);
+    ouvrirVue(x, +(p || x.page), {q: fiche.famille}, film ? film.id : "");
+  } else if (top) {
+    const t = fiche.tops[top.dataset.top];
+    noterPosition(); scrollTo(0, 0);
+    lancer({film: t.q, real: t.r});
+  }
+});
+
+// dans la recherche : proposer la page du cinéaste
+function lienReal(film, real) {
+  const cherche = cleTitre(real || film);
+  const l = (reals || []).filter(x => { const k = cleTitre(x.nom); return k === cherche || k.endsWith(" " + cherche); });
+  return l.length && cherche ? `<div class="homonymes">${l.slice(0, 4).map(x =>
+    `<button class="puce forte" data-real="${echap(x.nom)}">Page de ${echap(x.nom)} →</button>`).join("")}</div>` : "";
+}
+
+/* ---------- tops annuels ---------- */
+let onglet = "recherche", donneesTops = null, filtreTops = "";
+const NOMS_ETAT = {"": "Tout", vu: "Déjà vus", avoir: "Dans « À voir »", non: "Ni vus ni prévus"};
+
+function montrerOnglet(nom) {
+  onglet = nom;
+  $("#vue-recherche").hidden = nom !== "recherche";
+  $("#vue-films").hidden = nom !== "films";
+  $("#vue-alire").hidden = nom !== "alire";
+  $("#vue-ecouter").hidden = nom !== "ecouter";
+  $("#vue-reals").hidden = nom !== "reals";
+  if (nom === "recherche") $("#vue-recherche").insertBefore($("#frise-bloc"), $("#ecoute"));
+  $("#vue-tops").hidden = nom !== "tops";
+  document.querySelectorAll(".onglets button").forEach(b =>
+    b.dataset.onglet === nom ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+}
+
+async function afficherTops(filtre = "", pousser = true, y = 0) {
+  montrerOnglet("tops");
+  filtreTops = filtre;
+  if (pousser) history.pushState(null, "", "?tops=" + filtre);
+  $("#film").value = ""; $("#real").value = "";
+  const dejaLa = !!donneesTops;
+  if (dejaLa) { dessinerTops(); if (y) scrollTo(0, y); }
+  else $("#tops-resume").textContent = "Chargement…";
+  try {   // relu à chaque passage : une fiche ajoutée entre-temps est prise en compte
+    const rep = await fetch("/api/tops");
+    if (!rep.ok) throw new Error(rep.status);
+    donneesTops = await rep.json();
+  } catch {
+    $("#tops-resume").textContent = "Impossible de lire les tops. Arrête le site puis relance-le avec le raccourci du bureau.";
+    return;
+  }
+  if (onglet !== "tops") return;
+  dessinerTops();
+  if (y && !dejaLa) scrollTo(0, y);
+}
+
+function dessinerTops() {
+  const {annees, trous} = donneesTops;
+  // un film peut être classé deux années de suite : on ne le compte qu'une fois
+  const uniques = new Map();
+  annees.forEach(a => a.films.forEach(f => uniques.set(f.titre + "|" + f.realisateur, f.etat)));
+  const nb = {"": uniques.size, vu: 0, avoir: 0, non: 0};
+  uniques.forEach(e => nb[e]++);
+  $("#tops-resume").innerHTML =
+    `Les meilleurs films de l’année selon les Cahiers, de ${annees[0].annee} à ${annees.at(-1).annee}. ` +
+    `Tu en as vu <strong>${nb.vu}</strong> sur <strong>${nb[""]}</strong>. Clique sur un film pour voir ce que la revue en a dit.`;
+  $("#tops-filtres").innerHTML = Object.keys(NOMS_ETAT).map(e =>
+    `<button class="filtre${filtreTops === e ? " actif" : ""}" aria-pressed="${filtreTops === e}" data-etat="${e}">${NOMS_ETAT[e]} <span class="nb">${nb[e]}</span></button>`).join("");
+  $("#tops-filtres").querySelectorAll("button").forEach(b => b.onclick = () => {
+    filtreTops = b.dataset.etat;
+    history.replaceState(null, "", "?tops=" + filtreTops);
+    dessinerTops();
+    $(`#tops-filtres [data-etat="${filtreTops}"]`).focus({preventScroll: true});
+  });
+
+  const blocs = annees.map(a => ({an: a.annee, html: blocAnnee(a)})).filter(b => b.html);
+  if (!filtreTops) trous.forEach(t => blocs.push({an: t.a, html: blocTrou(t)}));
+  blocs.sort((x, y) => y.an - x.an);
+  const decennies = new Map();
+  blocs.forEach(b => { const d = Math.floor(b.an / 10) * 10; if (!decennies.has(d)) decennies.set(d, b.an); });
+  $("#tops-decennies").innerHTML = blocs.length ? "Aller à : " +
+    [...decennies].map(([d, an]) => `<a href="#top-${an}">années ${d}</a>`).join(" ") : "";
+  $("#tops-grille").innerHTML = blocs.map(b => b.html).join("") ||
+    '<p style="color:var(--gris)">Aucun film dans cette catégorie.</p>';
+}
+
+const boutonSource = (x, texte) => x.doc
+  ? `<button class="source" data-doc="${x.doc}" data-page="${x.page}" title="Ouvrir la page du numéro">${texte}</button>` : "";
+
+function blocAnnee(a) {
+  const films = a.films.filter(f => !filtreTops || f.etat === filtreTops);
+  if (!films.length) return "";
+  return `<section class="top" id="top-${a.annee}">
+    <header><h2>${a.annee}</h2>${a.type === "lecteurs" ? '<span class="badge">lecteurs</span>' : ""}
+      ${boutonSource(a, `n°${echap(a.numero)}, p. ${a.page}`)}</header>
+    ${a.note ? `<p class="note">${echap(a.note)}</p>` : ""}
+    <ol>${films.map(f => `<li><button data-q="${echap(f.q)}" data-r="${echap(f.r)}" title="Chercher ce film dans les revues">
+      <span class="rang">${f.rang}</span>
+      <span><span class="film">${echap(f.titre.replace(/'/g, "’"))}</span> <span class="real"${/ et |, |^(série|émission) /.test(f.realisateur) && !reals?.some(x => x.nom === f.realisateur) ? "" : ` data-real="${echap(f.realisateur)}" title="Page de ce cinéaste"`}>${echap(f.realisateur)}</span></span>
+      ${f.etat === "vu" ? `<span class="etat vu">✓ vu${f.note ? ` · ${echap(f.note.replace(".", ","))}/5` : ""}</span>`
+        : f.etat === "avoir" ? '<span class="etat avoir">à voir</span>' : "<span></span>"}
+    </button></li>`).join("")}</ol></section>`;
+}
+
+function blocTrou(t) {
+  return `<section class="top trou" id="top-${t.a}"><header><h2>${t.de === t.a ? t.a : `${t.de} – ${t.a}`}</h2>
+    ${boutonSource(t, `n°${echap(t.numero)}, p. ${t.page}`)}</header><p class="note">${echap(t.note)}</p></section>`;
+}
+
+$("#tops-grille").addEventListener("click", async e => {
+  const film = e.target.closest("[data-q]"), source = e.target.closest("[data-doc]");
+  if (film) {
+    history.replaceState({y: scrollY}, "", "?tops=" + filtreTops);  // pour revenir au même endroit
+    scrollTo(0, 0);
+    lancer({film: film.dataset.q, real: film.dataset.r});
+  } else if (source) {
+    const d = await fetch("/api/doc?id=" + source.dataset.doc).then(x => x.json());
+    ouvrirVue({...d, toutes_pages: [], types_pages: {}}, +source.dataset.page);
+  }
+});
+$("#tops-decennies").addEventListener("click", e => {
+  const a = e.target.closest("a"); if (!a) return;
+  e.preventDefault();
+  document.documentElement.style.setProperty("--h-tete", $("header").offsetHeight + "px");
+  $(a.getAttribute("href")).scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+});
+document.querySelectorAll(".onglets button").forEach(b => b.onclick = () => {
+  if (b.dataset.onglet === onglet) return;
+  scrollTo(0, 0);
+  if (b.dataset.onglet === "tops") afficherTops(filtreTops);
+  else if (b.dataset.onglet === "films") afficherFilms(vueFilms.etat);
+  else if (b.dataset.onglet === "reals") afficherReals();
+  else if (b.dataset.onglet === "ecouter") afficherEcoutes();
+  else if (b.dataset.onglet === "alire") { rangJour = 0; afficherLectures(); }
+  else if (derniers && etat.film) { montrerOnglet("recherche"); lancer(); }
+  else lancer({film: "", real: ""});
+});
+
+/* ---------- branchements ---------- */
+$("#form").onsubmit = e => {
+  e.preventDefault();
+  if (!$("#film").value.trim() && $("#real").value.trim()) return afficherReal($("#real").value.trim());   // le cinéaste seul
+  lancer({film: $("#film").value.trim(), real: $("#real").value.trim(), tri: $("#tri").value});
+};
+$("#tri").onchange = () => { if (etat.film) lancer({tri: $("#tri").value}); };
+$("#effacer-periode").onclick = () => friseActive().choisir("", "");
+window.addEventListener("resize", () => { if (onglet === "reals" ? fiche : derniers) dessinerFrise(); });
+$("#arreter").onclick = async () => {
+  if (!confirm("Arrêter le site ? (relance-le avec le raccourci du bureau)")) return;
+  await fetch("/api/arreter", {method: "POST"}).catch(() => {});
+  document.body.innerHTML = '<p style="text-align:center;padding:80px;font:18px Georgia,serif">Site arrêté. Tu peux fermer cet onglet.</p>';
+};
+function depuisUrl() {
+  const p = new URLSearchParams(location.search);
+  fermerVue();
+  if (p.has("films")) return afficherFilms(p.get("films") === "avoir" ? "avoir" : "vu", false, history.state);
+  if (p.has("ecouter")) return afficherEcoutes(false, history.state);
+  if (p.has("alire")) return afficherLectures(false, history.state);
+  if (p.has("real")) return p.get("real") ? afficherReal(p.get("real"), false, history.state) : afficherReals(false, history.state);
+  if (p.has("tops")) {
+    const f = p.get("tops");
+    return afficherTops(f in NOMS_ETAT ? f : "", false, history.state?.y);
+  }
+  derniers = null;
+  lancer({film: p.get("q") || "", real: p.get("r") || "", tri: p.get("tri") || "pertinence",
+          type: p.get("type") || "", de: p.get("de") || "", a: p.get("a") || "", rv: p.get("rv") || ""}, false);
+  if (p.has("lire")) ouvrirLien(p.get("lire"), +p.get("page"));
+}
+history.scrollRestoration = "manual";
+window.addEventListener("popstate", depuisUrl);
+chargerBornes().then(depuisUrl);
+setTimeout(() => { if (!donneesFilms) chargerFilms(); if (!reals) chargerReals(); }, 800);   // d'avance, pour « Garder cette page »
+</script>
+</body>
+</html>

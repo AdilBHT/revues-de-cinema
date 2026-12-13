@@ -1,0 +1,28 @@
+# Tout est ignoré, sauf ce qui est écrit ci-dessous : les fiches, les notes et les listes
+# personnelles ne partent jamais sur GitHub, même si on ajoute un nouveau fichier au coffre.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/Installer.bat
+!/requirements.txt
+!/Modeles/
+!/.outils/
+
+# Les revues ne sont pas dans ce dossier ; par sécurité, au cas où
+*.pdf
+*.db
+*.db-*
+
+# Dans .outils : ce qui est propre à chaque PC
+__pycache__/
+*.tmp
+/.outils/reglages.json
+/.outils/mapping.json
+/.outils/titres_films.json
+/.outils/cahiers_pages_films.json
+/.outils/cahiers_lectures.json
+/.outils/ecoutes.json
+/.outils/ecoutes_choix.json
+/.outils/ecoutes_harvard.json
+/.outils/cahiers_site/apercu_icone.png
