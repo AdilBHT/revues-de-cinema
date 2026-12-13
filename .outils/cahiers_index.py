@@ -83,7 +83,7 @@ def noter(base, doc_id, d):
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     if not os.path.isdir(DOSSIER):
-        sys.exit(f"Dossier des revues introuvable : {DOSSIER}\nPour en choisir un autre : « 1 - Installer.bat »")
+        sys.exit(f"Dossier des revues introuvable : {DOSSIER}\nPour en choisir un autre : « 1 - Installer »")
     if not os.path.exists(BASE) and not any(
             f.lower().endswith(".pdf") and decrire(os.path.relpath(os.path.join(d, f), DOSSIER)) for d, _, fs in os.walk(DOSSIER) for f in fs):
         sys.exit(f"Aucun PDF de revue trouvé dans : {DOSSIER}\n"

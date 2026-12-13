@@ -4,9 +4,12 @@
 !/.gitignore
 !/.gitattributes
 !/README.md
+!/Tuto Mac.md
+!/Tuto Linux.md
 !/1 - Installer.bat
 !/2 - Preparer les revues.bat
 !/3 - Importer Letterboxd.bat
+!/Mac et Linux/
 !/requirements.txt
 !/Modeles/
 !/.outils/
@@ -21,6 +24,8 @@ __pycache__/
 *.tmp
 /.outils/reglages.json
 /.outils/export_letterboxd/
+/.outils/venv/
+/.outils/lecture_scans/tessdata/
 /.outils/mapping.json
 /.outils/titres_films.json
 /.outils/cahiers_pages_films.json

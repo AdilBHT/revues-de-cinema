@@ -1,4 +1,4 @@
-"""Lit le texte des pages scannées (sans texte) avec la reconnaissance de texte de Windows.
+"""Lit le texte des pages scannées (sans texte) : avec la reconnaissance de texte de Windows ; sur Mac et Linux, avec Tesseract.
 
   python .outils/revues_scans.py            toutes les revues (sauf les Cahiers, qui ont déjà du texte)
   python .outils/revues_scans.py Positif    un seul dossier
@@ -6,6 +6,7 @@
 Le texte et la place de chaque mot vont dans « textes_scans.db », à côté des revues. Reprend où il en était :
 on peut l'arrêter et le relancer. Ensuite : python .outils/cahiers_index.py
 Le petit programme lecture_scans/ocr_windows.exe vient de ocr_windows.cs (compilé avec le csc.exe de Windows).
+Tesseract est déjà dans PyMuPDF : il ne lui manque que ses fichiers de langue (5 Mo), pris une fois sur son site officiel.
 """
 import ctypes
 import hashlib
@@ -15,6 +16,7 @@ import struct
 import subprocess
 import sys
 import time
+import urllib.request
 import zlib
 from multiprocessing import Pool
 
@@ -22,11 +24,15 @@ import pymupdf
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ICI)
-from revues import DOSSIER, REVUES, a_ignorer  # noqa: E402
+from revues import DOSSIER, REVUES, a_ignorer, decrire  # noqa: E402
+
+WINDOWS = sys.platform == "win32"
 
 LECTEUR = os.path.join(ICI, "lecture_scans", "ocr_windows.exe")
+LANGUES = os.path.join(ICI, "lecture_scans", "tessdata")
+SOURCE_LANGUES = "https://github.com/tesseract-ocr/tessdata_fast/raw/4.1.0/"
 BASE_SCANS = os.path.join(DOSSIER, "textes_scans.db")
-LOT = 12                       # pages par paquet de travail
+LOT = 12 if WINDOWS else 3     # pages par paquet de travail (Tesseract est plus lent : enregistrer plus souvent)
 DOUCEMENT = 0x00004000         # priorité basse : le PC reste utilisable
 _programme = None
 
@@ -87,18 +93,53 @@ def _demander(pix):
     return recevoir(struct.unpack("<i", recevoir(4))[0]).decode("utf-8")
 
 
+def mots_tesseract(pix, langue):
+    """Lignes de mots, avec leur place en fractions de page : [[(x0, y0, x1, y1, mot)]]"""
+    with pymupdf.open("pdf", pix.pdfocr_tobytes(language=langue, tessdata=LANGUES)) as d:
+        l, h = d[0].rect.width, d[0].rect.height
+        lignes = {}
+        for x0, y0, x1, y1, mot, bloc, ligne, _ in d[0].get_text("words"):
+            place = (max(0, min(1, v)) for v in (x0 / l, y0 / h, x1 / l, y1 / h))
+            lignes.setdefault((bloc, ligne), []).append((*place, mot))
+    return list(lignes.values())
+
+
+def _sans_bavardage():
+    """Tesseract écrit des avertissements sans importance à chaque trait de la page ; les vraies erreurs passent par lire_lot."""
+    os.dup2(os.open(os.devnull, os.O_WRONLY), 2)
+
+
+def preparer_langues():
+    """Mac et Linux : télécharge les fichiers de langue de Tesseract s'ils manquent."""
+    os.makedirs(LANGUES, exist_ok=True)
+    for langue in ("fra", "eng"):
+        chemin = os.path.join(LANGUES, langue + ".traineddata")
+        if not os.path.exists(chemin):
+            print(f"Téléchargement de la langue « {langue} »…", flush=True)
+            with urllib.request.urlopen(SOURCE_LANGUES + langue + ".traineddata", timeout=60) as rep, open(chemin + ".tmp", "wb") as f:
+                f.write(rep.read())
+            os.replace(chemin + ".tmp", chemin)
+
+
 def lire_lot(args):
     """Place des mots : 4 entiers de 0 à 65535 (fractions de la page), puis le mot."""
     chemin, cle, pages = args
     pymupdf.TOOLS.mupdf_display_errors(False)
     out = []
     doc = pymupdf.open(chemin)
+    langue = "eng" if (decrire(os.path.relpath(chemin, DOSSIER)) or {}).get("langue") == "en" else "fra"
     for p in pages:
         try:
             page = doc[p - 1]
             r = page.rect
             z = (3800 if r.width > 1.1 * r.height else 2800) / max(r.width, r.height)
-            pix = pymupdf.Pixmap(page.get_pixmap(matrix=pymupdf.Matrix(z, z), alpha=False), 1)
+            pix = page.get_pixmap(matrix=pymupdf.Matrix(z, z), alpha=False)
+            if not WINDOWS:
+                lus = mots_tesseract(pix, langue)
+                places = "\n".join("%d %d %d %d %s" % (*(int(v * 65535) for v in m[:4]), m[4]) for ligne in lus for m in ligne)
+                out.append((cle, p, "\n".join(" ".join(m[4] for m in ligne) for ligne in lus), zlib.compress(places.encode("utf-8"), 6)))
+                continue
+            pix = pymupdf.Pixmap(pix, 1)
             l, h = pix.width, pix.height
             lignes, mots = [], []
             for ligne in _demander(pix).split("\n"):
@@ -137,9 +178,16 @@ def mots_places(cle, page):
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     voulu = sys.argv[1:]
-    k = ctypes.windll.kernel32
-    k.SetPriorityClass(k.GetCurrentProcess(), DOUCEMENT)
-    k.SetThreadExecutionState(0x80000001)      # pas de mise en veille pendant la lecture
+    if WINDOWS:
+        k = ctypes.windll.kernel32
+        k.SetPriorityClass(k.GetCurrentProcess(), DOUCEMENT)
+        k.SetThreadExecutionState(0x80000001)      # pas de mise en veille pendant la lecture
+    else:
+        os.nice(10)
+        try:
+            preparer_langues()
+        except OSError as e:
+            sys.exit(f"Impossible de télécharger les fichiers de langue : {e}\nVérifie ta connexion internet, puis relance.")
     ordre = ["gazette", "presence", "positif", "cahiers", "scope", "sas"]
     pdfs = []
     for code in ordre:
@@ -152,7 +200,7 @@ def main():
                     pdfs.append(c)
     base = ouvrir_base()
     deja = set(base.execute("SELECT cle, page FROM scans"))
-    with Pool(6) as pool:
+    with Pool(6) if WINDOWS else Pool(max(1, (os.cpu_count() or 4) // 2), _sans_bavardage) as pool:
         lots = []
         for chemin, cle, pages in pool.imap(preparer, pdfs):
             if cle is None:
@@ -171,7 +219,7 @@ def main():
             base.executemany("INSERT OR REPLACE INTO scans VALUES(?,?,?,?)", bons)
             base.commit()
             fait += len(res)
-            if n % 40 == 0 or n == len(lots):
+            if n % (40 if WINDOWS else 10) == 0 or n == len(lots):
                 s = time.time() - debut
                 print(f"{fait}/{total} pages, {s / 60:.0f} min, encore ~{s / fait * (total - fait) / 60:.0f} min", flush=True)
     base.close()
@@ -179,4 +227,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except KeyboardInterrupt:
+        sys.exit("\nArrêté. Relance quand tu veux : ce qui est lu est gardé.")

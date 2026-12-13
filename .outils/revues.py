@@ -83,6 +83,8 @@ def a_ignorer(rel):
     """Originaux mis de côté, index annuels et doublons : pas dans la recherche."""
     parts = unicodedata.normalize("NFC", rel).replace("\\", "/").split("/")
     nom = parts[-1]
+    if nom.startswith("._"):      # fichiers cachés que le Mac pose sur les disques externes
+        return True
     return (parts[0] not in PAR_DOSSIER or any(p in ("Années complètes (originaux)", "Images d'origine", "Doublons") for p in parts[:-1])
             or bool(re.search(r"(?i)(^|[ .])index\.pdf$", nom)))
 

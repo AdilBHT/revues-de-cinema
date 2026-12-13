@@ -1,6 +1,6 @@
-"""Importe un export Letterboxd (lancé par « 3 - Importer Letterboxd.bat »).
+"""Importe un export Letterboxd (lancé par « 3 - Importer Letterboxd »).
 
-  python .outils/importer_letterboxd.py                     prend le dernier letterboxd-….zip des Téléchargements
+  python .outils/importer_letterboxd.py                     prend le dernier export letterboxd-… des Téléchargements
   python .outils/importer_letterboxd.py "C:/…/export.zip"   ce fichier (ou le dossier déjà dézippé)
 
 Enchaîne fetch_meta.py (réalisateurs), import_letterboxd.py (fiches) et titres_films.py (titres français).
@@ -19,7 +19,9 @@ FICHIERS = ("watched.csv", "ratings.csv", "diary.csv", "reviews.csv", "watchlist
 
 
 def dernier_export():
-    trouves = glob.glob(os.path.join(os.path.expanduser("~"), "Downloads", "letterboxd-*.zip"))
+    """Le ZIP, ou le dossier si le navigateur l'a déjà dézippé (Safari le fait tout seul)."""
+    trouves = [c for d in ("Downloads", "Téléchargements") for c in glob.glob(os.path.join(os.path.expanduser("~"), d, "letterboxd-*"))
+               if c.endswith(".zip") or os.path.exists(os.path.join(c, "watched.csv"))]
     return max(trouves, key=os.path.getmtime, default=None)
 
 
@@ -38,8 +40,9 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
     source = sys.argv[1] if len(sys.argv) > 1 else dernier_export()
     if not source:
-        sys.exit("Aucun fichier letterboxd-….zip dans tes Téléchargements.\n"
-                 "Fais glisser ton export sur « 3 - Importer Letterboxd.bat ».")
+        sys.exit("Aucun fichier letterboxd-….zip dans tes Téléchargements.\n" + (
+                 "Fais glisser ton export sur « 3 - Importer Letterboxd.bat »." if sys.platform == "win32" else
+                 "Relance « 3 - Importer Letterboxd.sh » en ajoutant ton export à la fin de la ligne (glisse-le dans le Terminal)."))
     print(f"Export : {source}", flush=True)
     try:
         contenu = lire_export(source)

@@ -6,9 +6,15 @@ On y trouve aussi les tops annuels des Cahiers, une page par cinéaste, des conf
 
 **Les revues ne sont pas fournies** : il faut avoir ses propres PDF. Tout reste sur ton PC.
 
+## Quel ordinateur as-tu ?
+
+- **Windows** : suis le tuto juste en dessous.
+- **Mac** : [Tuto Mac](Tuto%20Mac.md)
+- **Linux** : [Tuto Linux](Tuto%20Linux.md)
+
 ---
 
-# Tuto (Windows)
+# Tuto Windows
 
 Il n'y a aucune commande à taper.
 

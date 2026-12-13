@@ -10,6 +10,7 @@ import os
 import re
 import ssl
 import subprocess
+import sys
 import time
 import urllib.error
 import urllib.request
@@ -43,9 +44,10 @@ def octets(url):
     except urllib.error.URLError as x:
         if not isinstance(x.reason, ssl.SSLCertVerificationError):
             raise
-    # Python connaît mal certains certificats récents : le curl de Windows, lui, sait les vérifier (il refuse les mauvais)
-    r = subprocess.run([os.path.join(os.environ["SystemRoot"], "System32", "curl.exe"), "-sSfL", "--proto", "=https", "-m", "60", "-A", AGENT, url],
-                       capture_output=True, creationflags=subprocess.CREATE_NO_WINDOW)
+    # Python connaît mal certains certificats récents : le curl du système, lui, sait les vérifier (il refuse les mauvais)
+    curl = os.path.join(os.environ["SystemRoot"], "System32", "curl.exe") if sys.platform == "win32" else "curl"
+    r = subprocess.run([curl, "-sSfL", "--proto", "=https", "-m", "60", "-A", AGENT, url],
+                       capture_output=True, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     if r.returncode:
         raise OSError(r.stderr.decode("utf-8", "replace").strip()[:200])
     return r.stdout

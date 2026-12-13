@@ -14,6 +14,7 @@ import argparse
 import os
 import subprocess
 import sys
+import webbrowser
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -78,8 +79,10 @@ def ouvrir(args):
     nav = next((n for n in NAVIGATEURS if os.path.exists(n)), None)
     if nav:
         subprocess.Popen([nav, url])
-    else:
+    elif sys.platform == "win32":
         os.startfile(doc["chemin"])
+    else:
+        webbrowser.open(url)
     print(f"Ouvert : {doc['titre']}, page {args.page}")
 
 

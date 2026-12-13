@@ -680,7 +680,7 @@ async function afficherEcoutes(pousser = true, retour = null) {
   $("#film").value = ""; $("#real").value = "";
   if (!donneesEcoutes) $("#ecouter-resume").textContent = "Chargement…";
   try { await chargerEcoutes(); }
-  catch { $("#ecouter-resume").textContent = "Impossible de lire la liste. Arrête le site puis relance-le avec le raccourci du bureau."; return; }
+  catch { $("#ecouter-resume").textContent = "Impossible de lire la liste. Arrête le site puis relance-le avec son raccourci."; return; }
   if (onglet !== "ecouter") return;
   dessinerEcoutes();
   if (retour?.y) scrollTo(0, retour.y);
@@ -1170,7 +1170,7 @@ const envoyer = async (chemin, corps) => {
     if (!rep.ok) throw new Error(rep.status);
     return await rep.json();
   } catch {
-    return {erreur: "Rien n’a été enregistré. Arrête le site puis relance-le avec le raccourci du bureau."};
+    return {erreur: "Rien n’a été enregistré. Arrête le site puis relance-le avec son raccourci."};
   }
 };
 
@@ -1237,7 +1237,7 @@ async function chargerFilms() {
     donneesFilms = await rep.json();
     donneesFilms.films.forEach(f => f.gardees ??= []);   // site lancé avant la mise à jour
   } catch {
-    $("#films-resume").textContent = "Impossible de lire tes films. Arrête le site puis relance-le avec le raccourci du bureau.";
+    $("#films-resume").textContent = "Impossible de lire tes films. Arrête le site puis relance-le avec son raccourci.";
     return;
   }
   if (!donneesEcoutes) await chargerEcoutes().catch(() => {});
@@ -1355,7 +1355,7 @@ async function chargerLectures() {
     lecturesDuJour = await rep.json();
     return true;
   } catch {
-    $("#lire-resume").textContent = "Impossible de lire tes lectures. Arrête le site puis relance-le avec le raccourci du bureau.";
+    $("#lire-resume").textContent = "Impossible de lire tes lectures. Arrête le site puis relance-le avec son raccourci.";
     return false;
   }
 }
@@ -1495,7 +1495,7 @@ document.addEventListener("click", e => {      // un nom de cinéaste, n'importe
 
 async function chargerReals() {
   try { reals = await fetch("/api/realisateurs").then(x => { if (!x.ok) throw x; return x.json(); }); }
-  catch { if (onglet === "reals") $("#real-resume").textContent = "Impossible de lire les cinéastes. Arrête le site puis relance-le avec le raccourci du bureau."; }
+  catch { if (onglet === "reals") $("#real-resume").textContent = "Impossible de lire les cinéastes. Arrête le site puis relance-le avec son raccourci."; }
 }
 
 async function afficherReals(pousser = true, retour = null) {
@@ -1549,7 +1549,7 @@ async function afficherReal(nom, pousser = true, retour = null) {
       fetch("/api/realisateur?" + new URLSearchParams({nom})).then(x => { if (!x.ok) throw x; return x.json(); }),
       donneesFilms || chargerFilms()]);
   } catch {
-    if (moi === demandeReal) $("#real-fiche").innerHTML = '<p class="note">Impossible de lire cette page. Arrête le site puis relance-le avec le raccourci du bureau.</p>';
+    if (moi === demandeReal) $("#real-fiche").innerHTML = '<p class="note">Impossible de lire cette page. Arrête le site puis relance-le avec son raccourci.</p>';
     return;
   }
   if (moi !== demandeReal || onglet !== "reals") return;
@@ -1697,7 +1697,7 @@ async function afficherTops(filtre = "", pousser = true, y = 0) {
     if (!rep.ok) throw new Error(rep.status);
     donneesTops = await rep.json();
   } catch {
-    $("#tops-resume").textContent = "Impossible de lire les tops. Arrête le site puis relance-le avec le raccourci du bureau.";
+    $("#tops-resume").textContent = "Impossible de lire les tops. Arrête le site puis relance-le avec son raccourci.";
     return;
   }
   if (onglet !== "tops") return;
@@ -1797,7 +1797,7 @@ $("#tri").onchange = () => { if (etat.film) lancer({tri: $("#tri").value}); };
 $("#effacer-periode").onclick = () => friseActive().choisir("", "");
 window.addEventListener("resize", () => { if (onglet === "reals" ? fiche : derniers) dessinerFrise(); });
 $("#arreter").onclick = async () => {
-  if (!confirm("Arrêter le site ? (relance-le avec le raccourci du bureau)")) return;
+  if (!confirm("Arrêter le site ? (relance-le avec son raccourci)")) return;
   await fetch("/api/arreter", {method: "POST"}).catch(() => {});
   document.body.innerHTML = '<p style="text-align:center;padding:80px;font:18px Georgia,serif">Site arrêté. Tu peux fermer cet onglet.</p>';
 };
